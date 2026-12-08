@@ -1,0 +1,10 @@
+[
+  {"title": "Magnitude 6.1 earthquake strikes off Washington coast, tsunami watch issued - Reuters", "url": "https://example.com/quake-reuters", "source": "Reuters", "minutes_ago": 35, "topic": "top stories", "in_top_stories": true},
+  {"title": "Tsunami watch issued after 6.1 earthquake off Washington coast - AP News", "url": "https://example.com/quake-ap", "source": "AP News", "minutes_ago": 50, "topic": "top stories", "in_top_stories": true},
+  {"title": "Washington coast earthquake 6.1 triggers tsunami watch - The Seattle Times", "url": "https://example.com/quake-st", "source": "The Seattle Times", "minutes_ago": 70, "topic": "local"},
+  {"title": "OpenAI and Anthropic race to ship cheaper reasoning models - The Verge", "url": "https://example.com/ai-models", "source": "The Verge", "minutes_ago": 240, "topic": "AI startups"},
+  {"title": "AI startup funding hits quarterly record as investors chase agents - TechCrunch", "url": "https://example.com/ai-funding", "source": "TechCrunch", "minutes_ago": 400, "topic": "AI startups"},
+  {"title": "Seahawks activate starting cornerback ahead of Sunday's divisional game - ESPN", "url": "https://example.com/seahawks", "source": "ESPN", "minutes_ago": 180, "topic": "Seahawks"},
+  {"title": "Mortgage rates dip to 6.1% for the first time since spring - CNBC", "url": "https://example.com/mortgage", "source": "CNBC", "minutes_ago": 600, "topic": "mortgage rates"},
+  {"title": "Seattle approves new light rail extension timeline - KING 5", "url": "https://example.com/light-rail", "source": "KING 5", "minutes_ago": 900, "topic": "local"}
+]

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Daily Brief</h1>
+  <p class="sub">Weather, news and your calendar, blended and prioritized by AI.</p>
+</header>
+
+<main class="layout">
+  <form id="brief-form" class="card" autocomplete="off">
+    <h2>Your day</h2>
+
+    <label for="location">Location</label>
+    <div class="row">
+      <input id="location" name="location" placeholder="e.g. Seattle" maxlength="100">
+      <button type="button" id="geo-btn" class="secondary">Use my location</button>
+    </div>
+    <p id="geo-status" class="hint" aria-live="polite"></p>
+
+    <label for="interests">Interests <span class="hint">(comma separated)</span></label>
+    <input id="interests" placeholder="AI startups, Seahawks, mortgage rates" maxlength="400">
+
+    <div class="label-row">
+      <span class="label">Calendar <span class="hint">(simulated)</span></span>
+      <span>
+        <button type="button" id="sample-btn" class="link">Load sample day</button>
+        <button type="button" id="add-event" class="link">+ Add event</button>
+      </span>
+    </div>
+    <div id="events" class="events"></div>
+
+    <div class="row two">
+      <div>
+        <label for="tone">Tone</label>
+        <select id="tone"><option value="auto">Auto (AI picks)</option></select>
+      </div>
+      <div>
+        <label for="provider">Model provider</label>
+        <select id="provider"></select>
+      </div>
+    </div>
+
+    <label class="check"><input type="checkbox" id="stream" checked> Stream the brief as it is written</label>
+    <button type="submit" id="go" class="primary">Generate brief</button>
+    <p id="form-error" class="error" role="alert"></p>
+  </form>
+
+  <section class="output">
+    <article class="card" id="brief-card" hidden>
+      <div class="brief-head">
+        <h2>Today's brief</h2>
+        <span id="meta" class="hint"></span>
+      </div>
+      <p id="progress" class="hint" aria-live="polite"></p>
+      <div id="brief" class="brief"></div>
+      <div id="source-box" class="source-box" hidden></div>
+      <ul id="errors" class="errors"></ul>
+
+      <details id="why">
+        <summary>Why this order</summary>
+        <ol id="ranked" class="ranked"></ol>
+      </details>
+
+      <details id="usage-panel">
+        <summary>AI usage &amp; guardrails</summary>
+        <div id="usage"></div>
+      </details>
+    </article>
+
+    <article class="card" id="qa-card" hidden>
+      <h2>Ask your assistant</h2>
+      <form id="ask-form" class="row">
+        <input id="question" placeholder="What's the top news today?" maxlength="500">
+        <button type="submit" class="primary">Ask</button>
+      </form>
+      <div id="answers"></div>
+    </article>
+  </section>
+</main>
+
+<template id="event-row">
+  <div class="event">
+    <input class="ev-start" type="time" required aria-label="Start time">
+    <input class="ev-title" placeholder="Title" maxlength="120" required aria-label="Title">
+    <input class="ev-loc" placeholder="Where (optional)" maxlength="120" aria-label="Location">
+    <label class="ev-high" title="High priority"><input type="checkbox" class="ev-prio"> !</label>
+    <button type="button" class="link ev-del" aria-label="Remove event">✕</button>
+  </div>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>

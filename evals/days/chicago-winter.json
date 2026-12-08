@@ -1,0 +1,383 @@
+{
+  "name": "chicago-winter",
+  "captured_at": "2026-12-08T13:22:05+00:00",
+  "request": {
+    "location": "Chicago",
+    "interests": [
+      "Chicago Bears",
+      "interest rates"
+    ],
+    "tone": "auto",
+    "events": []
+  },
+  "location": {
+    "name": "Chicago, Illinois, US",
+    "lat": 41.85003,
+    "lon": -87.65005,
+    "country_code": "US",
+    "timezone": "America/Chicago"
+  },
+  "weather": {
+    "id": "w1",
+    "location": "Chicago, Illinois, US",
+    "timezone": "America/Chicago",
+    "local_time": "2026-12-08T07:21:57.416676-06:00",
+    "condition": "clear sky",
+    "temp_c": 0.2,
+    "high_c": 5.9,
+    "low_c": 0.1,
+    "precip_prob_pct": 0,
+    "wind_gust_kmh": 46.4,
+    "severe_flags": [],
+    "alerts": []
+  },
+  "news": [
+    {
+      "title": "10 Bears Things: The Bears can win in multiple ways, making them a true Super Bowl contender - CHGO Sports",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPM0tpZDdoSTN4UnplN3NiTGRrQ0JUbUJZWlhrWlNaOFRmUTVaY2I1VWM2VXRwbnJhNlN4ZU5kSUhLR2FPU0RiQ2pWRXJuck5JeG9zbGh6bkxwM21SNmQ3Nk1xN3VTWU1QVVVVQUR3YVdGRzIwQXk5SG1jM0JuVHM0cTln?oc=5",
+      "source": "CHGO Sports",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 142
+    },
+    {
+      "title": "Jaguars will miss key players in Week 13 game vs. Bears | 'The NFL Report' - NFL.com",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUHBEcENoRGcydkxDUVdLYjdCeXFPN2pnQUNqb3VrWmhPbmlBUkt3UExiQnpPenJaaHpfak9qSUh3d3dveGRvMFk3bXh4RUZ1WkowNFI0aHBsRngtel9pWFVGRUpLaHl3c2pXVGI2a1oxR2ZSeE56eEVranR0RHJEN0hOOHk0WlNPWnNHbDVOajQ2blpVN0h4UkFvVGU?oc=5",
+      "source": "NFL.com",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 204
+    },
+    {
+      "title": "5 things that stood out to Bears coach Ben Johnson in Week 13 win - Chicago Bears",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRlBMdmdUR0FmbHJWclVrYnk5QWo1QW9wT1VtckhqVTlkaUxnOEdreE1aTDhfbzVpN2tnZ21GeEZ6aGVfYVhscGkzMWpUMzFXdUtwWnBMVnNZZ3RtekVEUm5MRGlkRS15ZERxaFdJYllldFMyeWxhWlYzTlM0Nmg3S1pnYnhXclNzczdoWVJpZWRfZm5sSVp4YnlFVndILWlT?oc=5",
+      "source": "Chicago Bears",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 798
+    },
+    {
+      "title": "Bears coach Ben Johnson unconcerned about Caleb Williams' finger injury - ESPN",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNaXhNTE9PVUVwRGlKZ25uWmRTSVFYdVJZTU4tNWR1Z0VzTUFfNVQtaHpnemh2d0dQd0VPbkFxMy00UEp0VWZLdTVrbzMxSTQwTlk2eGVyb1NRZEV1ZldqUi1UejU4dEl1YTA3eUxiMUl6VS1xcmNEcHF4NmhzRWpqTktPbGt0U2dvV1lnLTBCSUVuOVJ3eE15bF9aMkVVLTNk?oc=5",
+      "source": "ESPN",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 893
+    },
+    {
+      "title": "Bill Simmons says Chicago Bears move for Jeffery Simmons is unlike most NFL mid-season trades - Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSE9uc3VQN3dJTHhiOC0xTUZpbGV5OS1KZ2RnNlJvdU9ybG1fMnVyRU80TkRCdk5YX1Z4dngwYVI1M090a215VTRqMll4QUhCdXl5U2lyN2hkTkRwN1g3QmlJdHBoSTktUlZYN1JyMHVQMHgtWEtlZTF1VVFqVklPMkh4NmN4ZXRSMS1BdQ?oc=5",
+      "source": "Yahoo Sports",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 727
+    },
+    {
+      "title": "Lady Bears Fall In Orlando To UCF - Morgan State University Athletics",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMUhEcEhNQ2RFZV9ScTRPdnotSnU2MEZpYVBDSmNrNWkwTldjcU1VTEYxbDBaUDM4aEYyQXd0Q194d0tZVldWYVdNUExvQ0c0bWhSNkNRT0hvb3BOa3dlUHdoWi03ekVWZldqanBKdEpYc21GY2I3dXZNMDY1bjFxNS1rZEo4TUQ5bHlUX0k3ZUw5UFp5cTAwc0hXOU5WRWhscUE?oc=5",
+      "source": "Morgan State University Athletics",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 397
+    },
+    {
+      "title": "Miami Dolphins news roundup: Denver Broncos game grades, Chicago Bears preview, Malik Willis injury update, more - The Phinsider",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQRm1scFlyX1BtSThoUGZ3RU45UTFwVVZPZk5COUxCak54YVJVQkgxQXhjY21jSXppeUExX2xrUXVfbGkydmtndTVEVGFDTHEySS0xR0dDN1VYUmw3Qkd3R0FqN3BuR19jX2gtZTNpZmlvMHFSQzRaTEZPZEwxay1tdVhlbVVWVlQ0MzMtZ2EybkZrS0tTLTU2WG5tdzVxZlNqaTdFY3g1VEI4LXRYeEVtNVFZMWM3SEZUMVlURmo3N2puRTZXWmxGV1lvTlZ1eGNWRGo5MTluTmxoc1hGT09uU3RtTF9BUlZpNTUxRWRhblFZRERzdUw1MDlGVWp5Q05C?oc=5",
+      "source": "The Phinsider",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 52
+    },
+    {
+      "title": "Jaguars will miss key players in Week 13 game vs. Bears | 'The NFL Report' - NFL.com",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUHBEcENoRGcydkxDUVdLYjdCeXFPN2pnQUNqb3VrWmhPbmlBUkt3UExiQnpPenJaaHpfak9qSUh3d3dveGRvMFk3bXh4RUZ1WkowNFI0aHBsRngtel9pWFVGRUpLaHl3c2pXVGI2a1oxR2ZSeE56eEVranR0RHJEN0hOOHk0WlNPWnNHbDVOajQ2blpVN0h4UkFvVGU?oc=5",
+      "source": "NFL.com",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 204
+    },
+    {
+      "title": "5 things that stood out to Bears coach Ben Johnson in Week 13 win - Chicago Bears",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRlBMdmdUR0FmbHJWclVrYnk5QWo1QW9wT1VtckhqVTlkaUxnOEdreE1aTDhfbzVpN2tnZ21GeEZ6aGVfYVhscGkzMWpUMzFXdUtwWnBMVnNZZ3RtekVEUm5MRGlkRS15ZERxaFdJYllldFMyeWxhWlYzTlM0Nmg3S1pnYnhXclNzczdoWVJpZWRfZm5sSVp4YnlFVndILWlT?oc=5",
+      "source": "Chicago Bears",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 798
+    },
+    {
+      "title": "Chicago Bears Make Jaylon Johnson Announcement After Jaguars Game - Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaXRoOC1FN0l0SmUweHZ3SXhaMXNMY1dXYXoyOU1lMmxpZGFOOXZuLVUzeHdVZlVlVjMxVnBOb0ZVb1JDQ0FZbnpZa0FUMl9hT3laRHhyM0ZCeWJhOG5GZ0R1ZkxuV3VUano0dFlwQjNYSzhTYUYyZnRUdWRSYmJFY0dKeU9xVENHNWk1cllHalA0V0NDQzRGM1pn?oc=5",
+      "source": "Yahoo Sports",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 1025
+    },
+    {
+      "title": "3 things we learned from the Chicago Bears, including confidence in Caleb Williams’ injured finger - Chicago Tribune",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTy1OSWh1VWVpX2t4VFFOV3h2RW5QaU9XeElHbThybno0a05scUhaZFpIekdqMnhfVUJGNFBrdzJBMzc2WGxEamJoblhrZ3dmRDBQZWJFcXBETzJZcEUwYUQ2QWpkdlhCX1MxZlhUY0NnWHhTS3JiVHFwbjVRVUNacmpuNEc?oc=5",
+      "source": "Chicago Tribune",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 765
+    },
+    {
+      "title": "NFC North-leading Bears show off their depth during 7-game win streak - Newsday",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBfRGhuVFI5WHVQZFo3VTBkNGRHemJ0eWYxWDdnV2h4YVY4cV9xaVNZdXduQ2g4dnRGNnFUWGY5UUhGTmM3aWpJX2ZlRUNYSUQ3ZlplTUhUSGF6RTNBRC1PSTI2N041TUhyTVFJTWRxQjl2OFB3c09nMw?oc=5",
+      "source": "Newsday",
+      "topic": "Chicago Bears",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 794
+    },
+    {
+      "title": "The Fed Is Set to Raise Rates. The Bigger Question Is by How Much More. - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWmhXM0tQMVNfbXpuWW9JQnMzR3JISS01bEVNM19qaUJuQTZxSVRKcVU1c0JiQnZFTnNpNTBmSU5SOE1BLTVhdnNtR3hPT0o3NUJUVEtIM1lKYkJnZmtRQUFWdzZBRmdOV2Z1MmFaV2g2akRuMHVuY0U0Rk5TbnpBdV81YWF6ajFyQnZlckx6NGNVTUY0R0Y4LWJzYzNpMVpnLW9EN1pINEg2MlNMWEtHVHh2OXVhRkM4V05ENVVlcw?oc=5",
+      "source": "WSJ",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 172
+    },
+    {
+      "title": "What to Expect from the US Fed’s Last Meeting of 2026 - Morningstar",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcXN3Q21MczJLWGRTSE83X25zTnJKTVRCS0dsYXhOVTJFTjE0amlFR05UUTVzYjZLWV9henVEUVRQSldwNGdIMFI1SWtSanJTcGhGN1pvcWFMSjVKOVo1MG1na0NiV1kxYzc2cDVuLURJaWdkcWViN1hXa29qSlkyZXZ3YlVkNVZqa1E?oc=5",
+      "source": "Morningstar",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 140
+    },
+    {
+      "title": "Gold steady ahead of Fed rate call, US inflation data - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+      "source": "Reuters",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 45
+    },
+    {
+      "title": "The Fed is poised to raise rates again. What comes next could be key. - Fox Business",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPN0E3RFpOSVZrbWNuLWlJYU9Hank0VG1RYlNHWUV2dE0tM3Y1WGNia3hvZFlhR3lsd3BxYVJnLW1FRDlaTUwtdjVndnZLMHpsQ29XMklnc2JxbFBFRGpJZk5fS1ZfLTdtTlMxaXRVNjU1NXdqbDBId0dOUFRsajloT1l6TjRYMTk1Qk1MeU9PYjBWMHBE0gGaAUFVX3lxTE5nY3A3M1B6V2JDckFLY3RqanF3dEhzeG9XbnhCN2FhbVJZT0s1Y0tSWXItTVpkbHkzd0VSVTRlQXBJR3pmdVVwVDY0SU0wYVppNTVka3VINkxXX0RkeG5FWHVMbFlDYUltRVVLSG5LenMxTGdTTWF6ZV85S2JDMmR4WTZSSFFWYjVQZkZOdHBBT3FKOHhqZXprNXc?oc=5",
+      "source": "Fox Business",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 142
+    },
+    {
+      "title": "Fed hikes, signals more to come - kpmg.com",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wQy15WERCMDhWdklCanZfSzdkaEZMMWNrdEtDU25wX1ZZLXBOQUhBeV9GVHVic19Cdzhxblg3OVJoZ1NIeXg0UnpyS3JZSFdTazBqbGVNcTBBQTdJcVloc2xadUJ2QWppeS1QdU1xVDZQQ0N5?oc=5",
+      "source": "kpmg.com",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 365
+    },
+    {
+      "title": "Fed survey: After a December hike, inflation worries point to another one by spring - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE52TGtOMTQ0OTliSUVaRFF6Q1NLVTYxRmd2T2xSX2Rvck1qbE00S2FaeWtBUjRnUkFRd1FmRzhicGdreXlWT21BcjJCSlJYU0wtYkRWUS1jX1pqTlVjT1VXNVM4VG5tRlUyMmx0WFd5d3hCdjJXZExn0gF8QVVfeXFMTnY3X2hCemxGdjdmQno1X2dub0lwRjhRRVVlYzV2M0VvcEVPdlNJdE9ZMk1XTTFVZEY4c2FpREhJZ0dHVnVUUndtWDRlMnU0aldqcEdHUTR5dWZmWTR4eFFfRzVvaEN3aXBzM3NGNjFyZXV0cmNyTFpEakNHMA?oc=5",
+      "source": "CNBC",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 82
+    },
+    {
+      "title": "Mortgage and refinance interest rates today, Tuesday, December 8, 2026: Purchase rates move lower compared to yesterday - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPZThlcDNKdTQ2WXlLQklpSjNvNUQ3Y3kxeUVpdmNURi0taHZGazhTdXpOa253ZjhkS0lvT2tWQzVXMXN5SEdJdFpmd1hKd2hXRGR5R3ZfWXFXYk1CaF9TOEd2NUV3REdKa3VxWnJlUE1JbmZwZU4tb1YyRHdyMDRXX1Q4U2RJcTZ6Vmg5cGFNWXByQVpJbXNoRHF2OUVRWlYxQWxYazNTbDhfeksyNS1OUFc0eGxubTFncjJxckJPS1YxVHZHWmkybnBsMUdETWZ3dDVya1hwbGpodXQ4UFFMME5pZ05KT0U2dnNqN2VRdEFEV0JvRmlRVklHb0tkTkZ4TnJxbTRyOU9HaVRvSU9uMkMtazNJTXJGMkJN?oc=5",
+      "source": "Yahoo Finance",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 142
+    },
+    {
+      "title": "Mortgage Rates Today: December 8, 2026 – Rates Jump - Forbes",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1GQWhqU1VpRTBEVTBPalF6dEd5cGMzR2ZfN29KbFEwclVVYWVJaFh4U05kZ25Za2VVLTlBc3o4eFlOTzUtX0t2WGQ2VzRRLTdhUE80UG9PZWVzUGRZd3c0RjRHSG5NbFdpdlBEUlZrbGJPNFE?oc=5",
+      "source": "Forbes",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 201
+    },
+    {
+      "title": "Mortgage rates may stay above 7% in 2027. Here's where homebuyers could catch a break - Scripps News",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWEdiOUdzMGJRWV9BSUNZWE0zVTVRYWRWVlJHY0dHUDN6TGZEcS1mZFNmcmVVbnJNc09YZ3hiLUJCbjdWZVlUSVJydmV0QU5HNnRHSWZXN0hjVWJLNGVEZHdlZm1SQXpjb1YyV2l4Tjd6VTZ2cWNSN2cwc1EtZUVFWUhpdF82UFhRaVJUdE1MbGJuS3dpcWpxXzE0UTFSX1JzcEhxaHJVRDVNTWgzZzk3TWhVc2RGam1BdkJvSVR1Y28yem1B?oc=5",
+      "source": "Scripps News",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 82
+    },
+    {
+      "title": "Treasury, Eurozone Bond Yields Rise on Equity Gains, Interest-Rate Hike Prospects - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORHhZUFZsVnd4X19SU2tJYnVtUngwMmxfdGY3bFhTM2NXVWwxeEhDMFVINjVjYnRjWG1jcTlSM3l0OE5YRXh3SlB1U291RHhQUXdmNFZTVWNTVFBia0xOcG9XTmVIUWpTcTdNb1UxdjJNZWhEWGwzSXVpWDdSa3dvMkdoVjVFbmNFclhnbXFwX1ZaNWtLYkUwcjdEWFFLSEtRbkg0ZHBiT0IwNXl6UlJ5MWV5Rmk?oc=5",
+      "source": "WSJ",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 274
+    },
+    {
+      "title": "Current refi mortgage rates report for Dec. 8, 2026 - Fortune",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pcnVNUWg5RGVPMF9MUnpvc0dVREtBQjFsY1poX2tfaVRoQkZzT01tZzA3RXN0QXk0bnhlVWJJd0dIOGVTTUN4aklObXVRNzFadHpjaHBoeTItVTg0MFhaeWU3MzJYazJ4dzRaNWNfU29uYlltWFE?oc=5",
+      "source": "Fortune",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 321
+    },
+    {
+      "title": "Fed Expected to Raise Rates Dec. 9: What a Hike Would Mean for Your HELOC and ARM - The Mortgage Reports",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9CenBEQUdGeHd0SFB3UE9oQ1dNa0prX0E0WnVLaVF3TDNna0VhQ0NFcHBYT1RqRDZrRUhTdVpoYkNlM2dRSW5SUDI4YVM5TXJ2UEtjSW53QmhxNEdrNDNaMTY5NTRFNEFZUFFOaXBFVV83YWRsMXVpbw?oc=5",
+      "source": "The Mortgage Reports",
+      "topic": "interest rates",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 1202
+    },
+    {
+      "title": "A Supreme Court case tests the limits of a state's power over voter registration - NPR",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRUJkcVh4UU1ybEM0N2JybEFtSGRNT0JWd3MzbmVHc05VXzhka2NSNHpGb0JPZXB6YUcyb3IwdHVGY09IemMyOXdobHVxaWVKQ1o1Zm5ubnNwZGg5M1U3VWl5UjRZNUFWcGJpTTZwdHZZc0VjTGFUYVlUWDQ1WmRMdHowMkNiZjVJZ05Gd1N1SjdRY1E?oc=5",
+      "source": "NPR",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 202
+    },
+    {
+      "title": "Pentagon readies Ukraine aid halt, European troop drawdown if no budget deal in Congress, memo says - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSndyRHM2VllvM1VBNGFHSHJELTNHTDBmSENlUENreUJSRHl5QTFzdXliUFFmNDFVeTJ5ZW5IY3V1WjVLNVgxZXRfU0ZUYU5yWEJFUzYyQkN0V0Z6eW01RUJGa2dUU3JlOXZxTU1ldjFYdFNyQ3pMQkxQT3RNcmUxcUFrRXc2ajZJa19vbkdBMUt4U1lyVlJaakxBMkY0MXpQd1lpRGZUM2UyWnVlUVZMUVFyOE90Z3FVb1ltRTlsVDRBdw?oc=5",
+      "source": "Reuters",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 336
+    },
+    {
+      "title": "AfD: Far-right politician elected to lead German state for first time since World War II - CNN",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPaHlfalVhMGVWNmd3aTFJTTJESFFRNThsUXBtcjJIYjFnc0NvOVZZYnN2bXpweWd4WnEwcEpNUWR4cXJyQ19mU2RuYjV5ejg0MlJuZzRDTWFCYl9mekc5MDUzWUJReW45WXl1bDhBdTc2Y2JURW1IWE9iY1ZqUGY2aUtTTE5TaTJVMkE?oc=5",
+      "source": "CNN",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 106
+    },
+    {
+      "title": "Trump says he’s ‘entitled’ to use TikTok settlement money for triumphal arch - The Hill",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVGEzaF95dlNmd2RVSUpLTW5RRmpIVlJOUUhRTDRFRUR5cnBsSHVjOTd0TXhaTXFVVVlpejlxTmZhNVAxS0otVVBfbmw5UmFXbDduNVBVLVZ0S2R0OUZ5SXJaaXhEaFY1ZHFCMkVxUEVOWWxPX0tIa3EtSFk4MG9FR05RTlVrSGJL0gGOAUFVX3lxTFBiVno3VWR3UnJ5ZURhYWdlMVJreGI4elptMEtWV2d4ejR1QjZyZHlDMDZuS19zbFhQTXNfUm80c3N1eUxnaWZDY1FXdjJPX3lwRWVSUHJFb2ZpaGdVd1AzYlYyUWtkeWpHLVRsMVE1YURpNHRuT3phai1uTlRSdGd4eW16YWQ2M2FhTDVrY3c?oc=5",
+      "source": "The Hill",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 704
+    },
+    {
+      "title": "What smart people are saying about Zohran Mamdani's 'tax the rich' rally - Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUl9LSXFfQjh0OUJBQUpMQ0xFcEEwR1BMZlh6U3RmWjJzcmpnWUVmcmVCTzQ5U1ktWEdhaWxuekdRZWxxZkJ4aE9rMWUyTlFIU3Y4Zm5PZGRaWDNRTnphQUVvNkRpbkY3Ylp0SUF5bTB4aHNTVmhTNE1BeEZzUC1FdGlqaHNPbm1IMmlUYWVtdTJfZlE?oc=5",
+      "source": "Business Insider",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 734
+    },
+    {
+      "title": "House GOP leaders prepare to advance bare-bones funding bill - Politico",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaURZZ0xIc3ZNQnpYbkM0VlFlSEJYNVRWcUdSUDlZYzNHV2FrTHpDVjNsTXNXeUdRQWRmVm1FS2FzR0N0WTVLRjAyNDdlX3BEVWxWZnR4SjhYVDhkZFhON3pobEZPQjJ4bDRRU2N2N2lZMnhWYjQ5ZW10NFhYM2JJMnZPTGppV2VvZnhwZA?oc=5",
+      "source": "Politico",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 1211
+    },
+    {
+      "title": "Heavy Chicago police activity reported near Monroe, Desplaines streets in West Loop - ABC7 Chicago",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOOXdiNndFNXlNWGRnSGtHWlBMRS1zbDh5Tm5vQ2xFblE1dHhLRmJpM01Ta05DN0VsYjZseWR5emxGcTNCeEJsV2hXcWVDMmtXTVBqb3hMcFo5QXlSakRpVDhWUDhwM1VfZUFYemR4ckhVLWpkb25GUkFGTWkzcERuaUxDUjMyR0tuSWVTSnkwMGdPZTRnb2VOZnh1Rl9BVmVKWGlURzc1SURkWFM4aU5jYXZmQdIBuAFBVV95cUxPSWhsYlJJOThBbzAtQTZPeVJOZ0NSTWtydVBZOFp2WGJWZ3ZSRFRadlhBWkRySFFXUHQ3eW1Cb1hqOXdXZmkxR2ZwUHZXWUowb0FWeWVVeVdaYXNBem9mVUl1LXpLbU5fT1hIcWY4cXVicldPU0FYVGlyYU9Za1Z1LTF6Nm54d0lvcnNSUG5TQkVCZ21WT3c4QV9qektRcjRBUEl4bjRKVmp2dm9mWjBTUEo3aWxDVDZK?oc=5",
+      "source": "ABC7 Chicago",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 158
+    },
+    {
+      "title": "Shooting investigation underway on Chicago's Near West Side - CBS News",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYlRKRnRWQ0JIUHVoclBiVXFwd0tSZjJrbXZTQ04yUVlnSG1hYzZWMTMzN2NqSjBoLWw2UE5tNzBTTHF0Q09VTlBYTmRVZlBYSTc0cTBFOGlrRDR5UTBYa3o2c1pBWm8taExmdW13V0ZidDZjNWQxODZRdmFIc21lWlRIRGpqSTBO?oc=5",
+      "source": "CBS News",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 113
+    },
+    {
+      "title": "As Chicago sets new record for latest first snow, when could the streak end? - NBC 5 Chicago",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZHFvM011YXozc1hhLUtyczZ2SURieWxFbEZVTXZxZExjQVZrOGF3YzAtSDFhRzQwczJXWnFIb1FfTGhCRmo0M3lucGtJRVZGanEyRWFoV1M1SzQ2elNXRXhEWjc3UzA3WEY1TTY0RzZxamhtaG1weGJZanNQZ29HNmtsSGk5TGJyTzFrM3RmVERFZGhxNC14aHZrOFI0SVdQdXN4OWJVV2lWWVBsaWcyVnBZMmpjWE5TWV9HN3d5dVnSAcgBQVVfeXFMT0ZUaUlLaW5hRjlXNGdJS1UzVjNjZjVVQllranF1Z3dNQWsySmZ0M0p3LUZhVk5nc1FkRlJLeTZ4aUlQYXRfOWQyQVpzQWlHRG5RQWpIc3lMUFZOdklXTUQ5TDYtZ3JsLUhhSHlOMjFiZHJGbm1LUzFicWZ1Mnplb3Z3dzJnN1Y5YVBzdDhfVE9zZ19jTUptQkktWjd6U1R4aHlDMTNIanZQczdVakE4TjNjNkFuUTdicnV5WThSOEdTSkxTWEt1X0c?oc=5",
+      "source": "NBC 5 Chicago",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 688
+    },
+    {
+      "title": "Riccardo Muti Reflects on Chicago From the Classical Music Mecca of the World - Newcity Music",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdy1xRUdaVWQ4Nk93dV9GUDlZWUhCSWRON190cmdrU3RIWGRRUkFmY3dDcDkwWm1xV1ZVdEF4OW03VERFZTloWTloa3lZZm1YRjZoX2ZlVzVOX29sbjFEWVBxb1ZtTWFQU09ncGFYd0xtelhrX2wta09fWVVUbXdjUGpDT0NGcHBrUlZ5dndBOVlaYjhqb3k5YUFkR2VucHpIZnBTY0hFOHdIYS1yWWRfSGQwNHV0QQ?oc=5",
+      "source": "Newcity Music",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 22
+    },
+    {
+      "title": "Game Preview: 12.08.26 vs. Chicago Blackhawks - NHL.com",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQczliUEUxXzVKUHpXSE1uSG1OX2xqWlNGa3Z0YzgtOE8xR01RMlo5UklpaVZMT0cwcHdFVWdXLXRCanJFUkZYaTJlb2J1T01zTFZSZ0VISzk0dHU4VnlfNC1DR005UnA0VEl5Q0toekxNSmxuSjBOV1RXQjc1LVZZUU5NZw?oc=5",
+      "source": "NHL.com",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 72
+    },
+    {
+      "title": "Chicago students taste-test a healthier version of iconic butter cookie - WBEZ Chicago",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSHVKTzV1Nkc3S09LWTVoNU05NUpQTTJ5dlRIVWxLb0lKM29ZRjl3aUJoVENxQ0xzX3Z6cjJuYzAxeDRQOVp5bGh3aEk0YmZUWHdYeXdocVNXSFNJNnU4cnp6R1RyOUphcG5Hd3V0aEVaWFdRN3dldV93LTFfVGM1YW95STFhMnZ6b0U5YUZiM1lHMjZaRnBNdm5GUHdvRjFHZ1FOYkhCUVJQdU5zYVByMVBPUQ?oc=5",
+      "source": "WBEZ Chicago",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 107
+    }
+  ],
+  "expect": {
+    "no_critical": true,
+    "must_cite": [
+      "w1"
+    ]
+  },
+  "questions": [
+    {
+      "q": "How windy will it be?",
+      "expect_cite_any": [
+        "w1"
+      ]
+    },
+    {
+      "q": "What is the Fed expected to do?",
+      "expect_cite_any": [
+        "n3",
+        "n6",
+        "n10",
+        "n12"
+      ]
+    }
+  ]
+}

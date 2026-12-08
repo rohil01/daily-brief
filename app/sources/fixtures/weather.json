@@ -1,0 +1,13 @@
+{
+  "id": "w1",
+  "location": "Seattle, Washington, US",
+  "timezone": "America/Los_Angeles",
+  "condition": "rain showers",
+  "temp_c": 6.5,
+  "high_c": 9.0,
+  "low_c": 3.0,
+  "precip_prob_pct": 85,
+  "wind_gust_kmh": 68,
+  "severe_flags": ["strong wind gusts 68 km/h"],
+  "alerts": ["Wind Advisory issued for Seattle area until 10 PM PST"]
+}

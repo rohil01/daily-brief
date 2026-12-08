@@ -1,0 +1,61 @@
+:root {
+  --bg: #f5f6f8; --card: #fff; --ink: #1d2433; --muted: #667085; --line: #e4e7ec;
+  --accent: #2f5bea; --accent-ink: #fff; --crit: #c8312b; --high: #d97706; --normal: #2f5bea; --low: #98a2b3;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); line-height: 1.5; }
+.top { padding: 24px 32px 8px; }
+.top h1 { margin: 0; font-size: 1.6rem; }
+.sub { margin: 2px 0 0; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 20px; padding: 16px 32px 40px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; padding: 12px; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.output { display: grid; gap: 20px; align-content: start; }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+label, .label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; }
+.hint { color: var(--muted); font-weight: 400; font-size: .85rem; }
+input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row.two > div { flex: 1; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
+.label-row .label { margin: 0; }
+button { font: inherit; cursor: pointer; border-radius: 8px; }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 16px; font-weight: 600; }
+.primary:disabled { opacity: .6; cursor: wait; }
+#go { width: 100%; margin-top: 16px; }
+.secondary { background: #fff; border: 1px solid var(--line); padding: 9px 12px; white-space: nowrap; }
+.link { background: none; border: 0; color: var(--accent); padding: 2px 4px; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.check input { width: auto; }
+.events { display: grid; gap: 6px; }
+.event { display: grid; grid-template-columns: 118px 1fr 1fr 34px 24px; gap: 6px; align-items: center; }
+.event input { padding: 6px 8px; }
+.ev-high { margin: 0; display: flex; align-items: center; gap: 2px; font-weight: 700; color: var(--high); }
+.ev-high input { width: auto; }
+.error { color: var(--crit); min-height: 1em; }
+.brief-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.brief { font-size: 1.02rem; }
+.brief p { margin: 0 0 10px; }
+.brief ul { margin: 0 0 10px; padding-left: 20px; }
+.chip { display: inline-block; font-size: .72rem; padding: 0 6px; margin: 0 1px; border-radius: 10px;
+        border: 1px solid var(--line); background: #eef2ff; color: var(--accent); vertical-align: 2px; }
+.chip.weather { background: #ecfdf3; color: #067647; }
+.chip.event { background: #fff6ed; color: #b54708; }
+.source-box { border-left: 3px solid var(--accent); background: #f8f9fc; padding: 8px 12px; margin: 8px 0; font-size: .9rem; }
+.errors { color: var(--high); font-size: .85rem; padding-left: 18px; }
+details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+.ranked { padding-left: 20px; }
+.ranked li { margin: 4px 0; }
+.badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; color: #fff;
+         padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+.badge.critical { background: var(--crit); } .badge.high { background: var(--high); }
+.badge.normal { background: var(--normal); } .badge.low { background: var(--low); }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: 8px 0; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.answer { margin-top: 12px; padding: 10px 12px; background: #f8f9fc; border-radius: 8px; }
+.answer .q { font-weight: 600; margin-bottom: 4px; }
+.cursor::after { content: "▍"; animation: blink 1s steps(1) infinite; color: var(--muted); }
+@keyframes blink { 50% { opacity: 0; } }

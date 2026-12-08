@@ -1,0 +1,390 @@
+{
+  "name": "pune-quiet",
+  "captured_at": "2026-12-08T13:21:35+00:00",
+  "request": {
+    "location": "Pune",
+    "interests": [
+      "cricket",
+      "AI startups"
+    ],
+    "tone": "auto",
+    "events": []
+  },
+  "location": {
+    "name": "Pune, Maharashtra, IN",
+    "lat": 18.51957,
+    "lon": 73.85535,
+    "country_code": "IN",
+    "timezone": "Asia/Kolkata"
+  },
+  "weather": {
+    "id": "w1",
+    "location": "Pune, Maharashtra, IN",
+    "timezone": "Asia/Kolkata",
+    "local_time": "2026-12-08T18:51:26.347298+05:30",
+    "condition": "clear sky",
+    "temp_c": 28.7,
+    "high_c": 32.7,
+    "low_c": 18.9,
+    "precip_prob_pct": 0,
+    "wind_gust_kmh": 19.1,
+    "severe_flags": [],
+    "alerts": []
+  },
+  "news": [
+    {
+      "title": "South Africa create history at Cape Town in CWC27 warning - ICC",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeDlrU3hlSDh5N0x2Qk4xTnhpVUdHQ3NqZDFpOE9aSi15Z2dDcnR3MEF4YUNXM09xTzhFVjh4NEFGU3ZjOXhDYkVfTi1ZeEM5ZlkxOER6UjhabjZmNmtiSXlaMXYtVEFDSmZ4WHVFcDd3bkR4SmVfbEtjUEIyM0Z0RGdZUmJlRnlDcmZ5bmg3aGxLbzhSNk5qQlBQaVYwTTJBb19DMV9qVEltOVcyVUFTb00xSzFiWXR3b1N0MDRrSURVVDZzQ3lpUQ?oc=5",
+      "source": "ICC",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 748
+    },
+    {
+      "title": "Teenager Ben Austin’s death when hit by cricket ball not preventable, coroner finds - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTGo0NHNJMjFVSHhGeGlIbThmZWpZMzNVSndVanNETGFUUVJPeUxXZDJUbzRZN3ltQjQySkxOQ20xd3JOSnBjMXJhNEpnNFBOTlNvVmh5WnVod2ozakZiRFhLdXZfLVNrQTltQ255b0c1WnU0ZHJFalpDZGtub29iVjV4LXZlbnZtc00wNVVYZnh2SWlleEVpRjhCZGkxNWwz?oc=5",
+      "source": "The Guardian",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 380
+    },
+    {
+      "title": "GB vs HCT, 51st Match, Group C, Indian Softball Cricket League 2026 - Squads - Cricbuzz",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWTl3ektGN1Z4c1g1LXNoc2tDalU4U0psbVF4OGgtTENMbWZtb1hsQm0yQlNRa0pJM2pWdTlhTUNYRXo5TWJvei1lVlFjdnJQbC1rNTNoR2pvMXZ2OWRWajFjT09OTjJJMW5NTDBPQjI0N1lHYXdybG96Y2ptR2FlLW1YdDFUQW0ySmhPZTFVQURWZVE0X2plR044V05rdUFYSUR5TXo4WjZLSnNmNk5od3RXbFhLdV9u?oc=5",
+      "source": "Cricbuzz",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 47
+    },
+    {
+      "title": "Jammu and Kashmir win fifth Indian Deaf Cricket Association National Championship in New Delhi - News On AIR",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMTNYRVRnaFg1M2NwcGx0TGF4M3lyc2dhWER4UzVaLVpNZmU0ZVFDQzNlVEdfMDV4MUR6R0kya3JUV3NGTWxDdDJycDdzNWo2eVdmQS03cUNYSHZjSEtVNGlTQ2lFQ0t5R3dQT1piNVdodndzeU1PQk5Cam9NUlBJOFh3ZkpHNS1zNXFwQXJnUjJuT0hiQ2ZCWWd3MldYeG9adGFTYUVEWXRIdFIwRjJ2NWttcGdjYzRfYU1FMg?oc=5",
+      "source": "News On AIR",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 295
+    },
+    {
+      "title": "\"Quality of cricket has been outstanding\": Brett Lee hails ILT20 season 5 - ANI News",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNU1V6dmtaaHgwV2EwZWNydHZtWkFzMVAwb2VXZVpOYUxoWnB4cW9XSC0tVllya0s3Q1NRQzFZbUZkUHU4S3lreWJOZWlxLVZMVUZ1aUV4SlpHd3RNWG9idklSU3djbmlOeV9SZWZtQ1U1M0hyZjZYRUVaamxFcDZuMWRvcFdVQXVQVzNicEt3T25ocVl5bWVMUG5KbWtCTHBtQjVBOW1WZGxSTkJjby1oM2otQkFURVI2Sl9jUzhXYUFSOHBIS1E?oc=5",
+      "source": "ANI News",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 124
+    },
+    {
+      "title": "Pat Cummins leaves Khawaja relationship on shaky ground: ‘Not a priority for me’ - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSVVyb3k0Nk5PT0RLcnhBMGk1aFpaMUx0T1J5WEV5VFB5c3d0ZHNsNTlkVHU3SVd6TUFTRlVXdXdvNXFKcVprMjhKMG9OeHBhd19NNmV4OE5RV1o1Tzk2eGdOVFd1NWVITU1LUEtJMzNZYWQwUXYtWWxna2NzWXBEOTVIRHQ3Y3JOWVViYU4xWko3OXRMOEVBSW5qQzR2MWlUbElDWk5oQWlBazZEUjNwRTFYekVsUmc0LUE?oc=5",
+      "source": "The Guardian",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 118
+    },
+    {
+      "title": "South Africa create history at Cape Town in CWC27 warning - ICC",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeDlrU3hlSDh5N0x2Qk4xTnhpVUdHQ3NqZDFpOE9aSi15Z2dDcnR3MEF4YUNXM09xTzhFVjh4NEFGU3ZjOXhDYkVfTi1ZeEM5ZlkxOER6UjhabjZmNmtiSXlaMXYtVEFDSmZ4WHVFcDd3bkR4SmVfbEtjUEIyM0Z0RGdZUmJlRnlDcmZ5bmg3aGxLbzhSNk5qQlBQaVYwTTJBb19DMV9qVEltOVcyVUFTb00xSzFiWXR3b1N0MDRrSURVVDZzQ3lpUQ?oc=5",
+      "source": "ICC",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 748
+    },
+    {
+      "title": "Teenager Ben Austin’s death when hit by cricket ball not preventable, coroner finds - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTGo0NHNJMjFVSHhGeGlIbThmZWpZMzNVSndVanNETGFUUVJPeUxXZDJUbzRZN3ltQjQySkxOQ20xd3JOSnBjMXJhNEpnNFBOTlNvVmh5WnVod2ozakZiRFhLdXZfLVNrQTltQ255b0c1WnU0ZHJFalpDZGtub29iVjV4LXZlbnZtc00wNVVYZnh2SWlleEVpRjhCZGkxNWwz?oc=5",
+      "source": "The Guardian",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 380
+    },
+    {
+      "title": "Jammu and Kashmir win fifth Indian Deaf Cricket Association National Championship in New Delhi - News On AIR",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMTNYRVRnaFg1M2NwcGx0TGF4M3lyc2dhWER4UzVaLVpNZmU0ZVFDQzNlVEdfMDV4MUR6R0kya3JUV3NGTWxDdDJycDdzNWo2eVdmQS03cUNYSHZjSEtVNGlTQ2lFQ0t5R3dQT1piNVdodndzeU1PQk5Cam9NUlBJOFh3ZkpHNS1zNXFwQXJnUjJuT0hiQ2ZCWWd3MldYeG9adGFTYUVEWXRIdFIwRjJ2NWttcGdjYzRfYU1FMg?oc=5",
+      "source": "News On AIR",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 295
+    },
+    {
+      "title": "\"Quality of cricket has been outstanding\": Brett Lee hails ILT20 season 5 - ANI News",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNU1V6dmtaaHgwV2EwZWNydHZtWkFzMVAwb2VXZVpOYUxoWnB4cW9XSC0tVllya0s3Q1NRQzFZbUZkUHU4S3lreWJOZWlxLVZMVUZ1aUV4SlpHd3RNWG9idklSU3djbmlOeV9SZWZtQ1U1M0hyZjZYRUVaamxFcDZuMWRvcFdVQXVQVzNicEt3T25ocVl5bWVMUG5KbWtCTHBtQjVBOW1WZGxSTkJjby1oM2otQkFURVI2Sl9jUzhXYUFSOHBIS1E?oc=5",
+      "source": "ANI News",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 124
+    },
+    {
+      "title": "Srinagar Police conclude 4th T20 Cricket Tournament under Civic Action Programme 2026–27 - Greater Kashmir",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOc1lTWi1OandlaGswUDlOUEtGaEktR3dyNUkyeDc3bHAxZ2tmVUM3b052Q0xfbXM0S2Z3dXhTLWZ3OHI4RDNRMEFWaHROLWpoalpldVVLSHlOallFYi02X3pFdHVUVXpKajdBQkppdnlmb09hZTVSSWMxcUhLSWFTQ1RZM3VDeHNZQW9waE14WUtxUzBPRE1tNGxRV3dFdW52UnNsaXNMWlVFTV80YzlUOHUtWHUzcXBNbUNydzIyUWRCbTN5dnM1dXRLSEFLS1B4UDBGRTc2VC1XZ9IB3wFBVV95cUxQNTU5YkdOR3FXd29ucHFNNVhpWGNac2duUlo2ZzczdEpOUWVVa0hISFBlV0NlaGtLT2hRMlowMV9MLXJWUThPRkhxdWtURzJwT3JxSVpTTmVhc3FHTS01cFpWYno1MFhsRWhhaVppcWtKTlgwOTI0MXZlbUJuTGs3WEdwRmo5dzFPTXFaZm96VVdPWkhuNlJFYThLNlFlYklkVXhDcEtRWWM4VnlkcmQtRnMyMXZSWlZuVGM4eDNnQkNfLXVwaUpDa3JJVF9GNktLQlg2LTZEVGlCcGRuZ1F3?oc=5",
+      "source": "Greater Kashmir",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 238
+    },
+    {
+      "title": "GB vs HCT, 51st Match, Group C, Indian Softball Cricket League 2026 - Squads - Cricbuzz",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWTl3ektGN1Z4c1g1LXNoc2tDalU4U0psbVF4OGgtTENMbWZtb1hsQm0yQlNRa0pJM2pWdTlhTUNYRXo5TWJvei1lVlFjdnJQbC1rNTNoR2pvMXZ2OWRWajFjT09OTjJJMW5NTDBPQjI0N1lHYXdybG96Y2ptR2FlLW1YdDFUQW0ySmhPZTFVQURWZVE0X2plR044V05rdUFYSUR5TXo4WjZLSnNmNk5od3RXbFhLdV9u?oc=5",
+      "source": "Cricbuzz",
+      "topic": "cricket",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 47
+    },
+    {
+      "title": "Dhanvin Ganeshkumar turns grandmother’s struggle into award-winning AI startup at age 17 - The American Bazaar",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdnNnRU9oVmp4blNJQm1JVkhhaFhoTzNmZmJFM25sSk5LWHcyLXZiWk9tZGlGb01YNEpTUVNEMnhaMFNHdmxqOEhDeFd5WFZKOV9IT05WZHFYcEpPRXdGOWFXTFRraFQzVG4ydGc0bFVGT3hDTXdOcUFMS0ppMWw1YW9DWm5OaU5rWmVmRWNIX0ZIWU95X1ZSRXZIdzFNelYwajJsYnVTckV4SWxLdVBERVpaRUxmUQ?oc=5",
+      "source": "The American Bazaar",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 54
+    },
+    {
+      "title": "MGS Ventures invests Rs 3.25 Cr in industrial AI startup CLARC AI - Entrackr",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdjBobGtuNkV1NHc0aEJvNkFLN1J2b2xYWElQUUNIVmIzdkZpcl9KXy02RmdlZHdENDI5aFpnS21xT0RYMkQ2a0ZwdXFZRzZ6VXhhU3dBcUFXYXhRT3l1UnV5U2EtVHVHeDBEQUMybHl0RUNLU1FhUDNRcnIzVUpfTVZsWF9PYWJlQmVPV21UR3pJczNCYnlnWFU2aTdYOWNDcm53bU5R0gGmAUFVX3lxTE52MGhsa242RXU0dzRoQm82QUs3UnZvbFhYSVBRQ0hWYjN2RmlyX0pfLTZGZ2Vkd0Q0MjloWmdLbXFPRFgyRDZrRnB1cVlHNnpVeGFTd0FxQVdheFFPeXVSdXlTYS1UdUd4MERBQzJseXRFQ0tTUWFQM1FycjNVSl9NVmxYX09hYmVCZU9XbVRHeklzM0JieWdYVTZpN1g5Y0NybndtTlE?oc=5",
+      "source": "Entrackr",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 399
+    },
+    {
+      "title": "Agentic AI startup Composio in talks to raise $50 million from Union Square Ventures at $400 million... - Moneycontrol.com",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPcG1Hd01lVUJIalhTLU5qNW51Z2JJN1U4MEJWa1hUdVZWMlppUW1aNGtDSDhBOUdtMjJqOG5veTVRVU1KRUt1ZjVpd0xMY1Bhc3VJTmFYZUYwZVFTSTRuMmJSMGtFaTJWcWJFU2J6bUxCOV93MXM1Q3pFT2VVOUF0d1gwVEZMVWpDclJCOWtvNzFTalcxY0Y4Tm8wYnIzWVZzaFFRQWlhU21CeHY0X1M4QWRZU0NZSmRGY2NIRnlVOVc2eFZnM3ZRT0NRdkQ5Wk45M2RCMnZTUEgzUUtJblRKUmZ3Y1FsdmljS3lfV2k0Q3M0M2o1aVA2U2dSMzBlWV96SFA40gGIAkFVX3lxTE1EaDkzWXY0QnNYSmpFUFp6dHdtN29ucjVmZm5oUDA1VGhPbEpuVThHeFlEQnhtbHZxUXk1R0k4N1Zfd2tXRGpYNTIxcE9IbEpyT28tVmZGUmp2Um9PUVBCbVY2NURYeUxPOWdmd21NZ0Q3dXYzbG1KWlFmaDg2Vnh5bmtQVVljNnhsREZNWVRlejZnMTlIbFpGUGJDMWx4OGZwbkQ4SW1ISF9DSnM1Q09Hbk5Lb1o0bjBPLW4tVWlCN00xR1FYYU1VQmIxeXVfZ3YyZ1Q0Rks3ZXFKQk1mTloxd2dwSGxmMk51Tk5pRmQyRm0zTFo0YXZfVzREUXdRZW5lUUQ2VkJRZA?oc=5",
+      "source": "Moneycontrol.com",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 470
+    },
+    {
+      "title": "Serial founder's compliance AI startup Nooga raises $969,000 - Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUnFoWlhkMVBwd2lDeWpjMTFDc3dCNk1RZzZxWTlRM0xoZ1UxR2ZLUG5jQ05wUG83NHJxVGxDdnFNUVpibkVxR2ZpMjF3UjBwa0FnZkRNYnVWeERLRWF2Y1RReENDWnYxMm95NllBMmVNOVVYOUUxNlJGMzd3Mm5OaGQtcGRjeFlmS2loMzJFQmdaeEktLUZYWg?oc=5",
+      "source": "Dealroom",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 291
+    },
+    {
+      "title": "AI startup Comify secures funding from Lenskart to expand in US - MediaNama",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdUx6Y3pfUE14bVQxajY2RGZKSzZBMEpqQzkzRl9ubEo2WDBvMjRBQUFCUEJOLU5Mbzl3alBRMklNODBtdDRHVlFaellHMHN4X05DMlJRQzROM3JCRnd1bnNKZHE3WW14WHJSdjVxczNwUDRSVUZxYkczbmM0WkllcHRB?oc=5",
+      "source": "MediaNama",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 258
+    },
+    {
+      "title": "MGS Ventures Invests ₹3.25 Crore in Industrial AI Startup CLARC AI - Indian Startup Times",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRjluSUJIUUNFLURuWnR5UnIyWUlhMG9fc3FQTmhidDJUd0NWQW5YV1plSE1VVDlLTmFzZk5ER0FyMHMxSVNDTWVEeDMycW1sXzNHVnZwTjNSN2JIc1NnV1NldXZObk91ZWF0RUhPaVZybTZDQ1RMMGVYUTlOSFVvZ0FvSm0yUzlNcEh1c0xWa3M2VEhRdlhqZkZUWFlhbFp4YlBESWtTTTVhSHRjQWFvWlZnZ0Vqdw?oc=5",
+      "source": "Indian Startup Times",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 33
+    },
+    {
+      "title": "Dhanvin Ganeshkumar turns grandmother’s struggle into award-winning AI startup at age 17 - The American Bazaar",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdnNnRU9oVmp4blNJQm1JVkhhaFhoTzNmZmJFM25sSk5LWHcyLXZiWk9tZGlGb01YNEpTUVNEMnhaMFNHdmxqOEhDeFd5WFZKOV9IT05WZHFYcEpPRXdGOWFXTFRraFQzVG4ydGc0bFVGT3hDTXdOcUFMS0ppMWw1YW9DWm5OaU5rWmVmRWNIX0ZIWU95X1ZSRXZIdzFNelYwajJsYnVTckV4SWxLdVBERVpaRUxmUQ?oc=5",
+      "source": "The American Bazaar",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 54
+    },
+    {
+      "title": "Lenskart invests in AI customer engagement startup Comify's maiden round - Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObnJZdUlialU5R0I4TU9PV1J6aFlTSWlGb2JYNFM2Wlh4Q1JXV1k1ZXY0NTRUVFJqNlRoc0Z2WTQ4bjVaQzNkT1ZQbUtyb0tHV2E2SUZLRkVBNlVaRFZiVDJYdG9zZENwVC03dG9WaUhiN2U1R3J2Z1NpOFB3VEVGZUsydnVHTzI1dVh0cG5Hak1MU3lQU0dTeXJtQ0Z0U01sdVdLNjg3OUtqdjgtendSaW0zbFdCVEFTejJFTk1fRkEtNl82al9adkM3UmdCaTZmLWfSAdcBQVVfeXFMTWw0TFNMTXI2SU1DZW9MR1JXTXRpN3JtNHFsaVlhVzNzTVhvanhSTDUxQklmeWp6ZkN5YmNvU3BqOXdzOHgwRGtWVEhZRDh3RTYxOVJYM21GQ3lvVko1b1E2ZUF0NTlsZ09pQVIxRUVZMWdwVEpPa0RKVTFteE5nVGtuNGZkMVRlcVFOVU1lWjZCSTk3dUM4WldaWmhPSUFtc282U2xabnA1OS1zdlpSVG9mZU5mSWlUbXpFeGdxOHN5UHNxaUNRYnZpUDdmZDJOX19DeHBqUG8?oc=5",
+      "source": "Business Standard",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 464
+    },
+    {
+      "title": "Exclusive | LSEG Backs Startup Reflexivity in Push to Bring AI Agents to Trading Floors - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ29QTEpjeEdsTGhkYVVtXzMzLXlHWWVXekhjNDBSNGpjdVRBay01QTZlSE1iczNJamNUeFh6QU9nSTM2aWtQcHpJQUhEbk52X0ZpblJPMlk0a2t5Y0ZVR1hfLWRiUE8yMWtHVlFjMmI3MTk5c3JKUGJ0NVd6bmNINFkyWF93YXN1c1JHdWMxbDdWU3hxbTJkcGhfOEJ2OGpXX0hWOVJ6TklSR29YbFZ6SFRtRQ?oc=5",
+      "source": "WSJ",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 251
+    },
+    {
+      "title": "UK government backs homegrown AI chipmakers with contracts - ET Datacenters",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQUjQtM3duV0ltUVFTc2tBdkV6TUt3NFN4T2ZuaEFDTW5aZVdWRnFGVEZMRDBJOF93QlozREg0amVuSF9oRzBhSEdOVFVQYlFnWTlwcEVMRnZma1lJbXM5Q0lUTFA4NEhWbFVDN2lYRWhuLXRkNnQ3dWNxM21vZTN5TTd3Vk40NmVuQVdlVTM4M0Q3YjJPU0FDRkYxRktCZ2V5S01XTXFGZmtCLVBBT3gyZ2JPMHJUYmpudm1hMFExckpCaG9xWE1HdXRMWDdJbXJya1MwenlYUnlRbGN0WE5IeFA4MDJUcmJHVk45bWtPejY4YTdEV3NXa3Rsemt2eFNjUTh0RTBxLTFNbGpwRHY0X2ZEZEMtM2vSAecBQVVfeXFMTW14a3ZMWEtGcUIyNWpPV0toMzBaUEIyTm5pc0ZVLVVRZjFqdFBwTHpDYU1odVRuanJ0Yk9uV0t1aVNVNjEtX3lIRTBLQUtPbWNRbVd4b0VyQlZrUTBDOUZFV2VrcW9fa3ZBRGpQd2hBMzh4eTBxU05EbndnbmNtRUV0aGRGbVlUZUtJQ0JwbFBoVW9HbksySUlZUnVwajZwNUkyRnp0aXJhTm5QelM4LUFHdU5WcVVmTTNVbVhGWmp2MDlyQjhWOFZkYnB3Ujd6cGdDQ0N4T1dtY2hPS2NpTmdGX19pVmRV?oc=5",
+      "source": "ET Datacenters",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 105
+    },
+    {
+      "title": "AI swimming safety startup Lynxight makes a splash with $15M in funding - SiliconANGLE",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRzhpQ1BLbG1wWWZXVWFFd1JvdldNUUNnMVRlaTVlLWtYUF9PbGR2WFpqQWF3a0pxY1hrUjY3b1lBaWM3c0NrdWtKQndqU09Vam4xZmRTbFFhc0ZFcTl0UUFxMllJaEQyWDVKck9MeXpnaW5oM2NOQXdXYWpDbjFNbVR3ckZFMV9wMy0yaTY2NGlHUUJpNmZfQlJUc0FldWtxMGJmTHlUUmw2N00?oc=5",
+      "source": "SiliconANGLE",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 81
+    },
+    {
+      "title": "MGS Ventures Invests ₹3.25 Crore in Industrial AI Startup CLARC AI - Indian Startup Times",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRjluSUJIUUNFLURuWnR5UnIyWUlhMG9fc3FQTmhidDJUd0NWQW5YV1plSE1VVDlLTmFzZk5ER0FyMHMxSVNDTWVEeDMycW1sXzNHVnZwTjNSN2JIc1NnV1NldXZObk91ZWF0RUhPaVZybTZDQ1RMMGVYUTlOSFVvZ0FvSm0yUzlNcEh1c0xWa3M2VEhRdlhqZkZUWFlhbFp4YlBESWtTTTVhSHRjQWFvWlZnZ0Vqdw?oc=5",
+      "source": "Indian Startup Times",
+      "topic": "AI startups",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 33
+    },
+    {
+      "title": "India-Canada trade deal uncertain days ahead of Modi’s visit, but signing ‘99%’ likely - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUl81M0xCY0ZQNEdtWnpFY3dpRF9BS3VPODc3VWhjWVAtVE00NW11Q3FrejFBZWswdDNMd05LM1E4NXVDNkR6dEVEY2pZdzZOeGlsM0JwZVIyV3Z6VGxPYm0wUk9kb0FMeG4zV1B0WnNVTERFQVRoSGxMbGp4eWd2QUM2YnZHLVdsRUQyb3kwcUo3V2thSkF3bHVtVGJwb3JmVDdTcV9vVlN4SGpZMm92OHl3ZG5MeDFuMXVIRkt5c3E1SmJDV3RqUzRlUEYtWmlZbWRQMThB0gHcAUFVX3lxTE1JXzJyN0xOUzFfOGZ4ZjBVbDlWTXdDUy1EQUZ0OTVvLWwybVpOUU1uV09aNWxRR1kzVW5lOWkyNjVPeF9tbko4TWZteWwtTEkzUG1kOFNscTJNaFh6U0dRMk9Jd3NTVE0wdVdLVXB3VzBVSzZ4cFpuU2pvVHRjLWxnS1VPOWw1TGsxeG40RlctUnloTVJkUjAwaFdWbFJMNnF5Um85aFdCX1ZDV09KbFdySENBSU5BNnk5X0pvS21pcFFPT2wxbmRDTS1lU1BIT1dSdzVhcW1ralNHd1E?oc=5",
+      "source": "The Hindu",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 87
+    },
+    {
+      "title": "Akhilesh, Rahul temple run due to political compulsion, not faith: BJP - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOWXhPZlVxNHhDXzBMc3B4VVJMMEh3a0tYSklvNDZLTUgwZ1JOdThaTGczdDV6eldnWHRvSDZ4VzZHaDJJbzRwbXNTYkRlNnRWNUhJMk1pR3cxS3NZaDdicGU3bUdKeXEwTU1QaTdCTHlCRlVWUHk3MUp4c05xbGlteG9QUnNSaVAtUG1mQVJ6SjVqanJZWXNPV1hDUEJ1XzY2d3BUNm5taU9MdnlUblM2RUJxVmc2UzNYYVkzTnNFRU1VQlFxRy1tRFhaTVNIb3lHemdwUndwQdIB3gFBVV95cUxQaXZjNHhHN2lUQ1RER1Q3RkJINWlvWXhqMllLemQ2S1VqX0RfVklDZS10LWlEWWkyNm9ENHg1aU82aU5fUG1BekI0eFRkUmFHQjlBc19jdUR0VGpfdk5UTFk0VENRUTNUNl9uRVVqSnJ6d0lWTENnZUZjb1dJWnB3MVlqZzhYcUptR3RYaDUxT2lwVlIwZmxLX25SR1g3M1VnTzVUT0NaWkVCNGZJR3VteGR0dk96Sll6UXFFUXl0bWJPNkhEQ1ZNWXBodkI0aHB1ZWtfUE5oLWVUVmhtd2c?oc=5",
+      "source": "The Hindu",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 231
+    },
+    {
+      "title": "‘This is Modi’s guarantee’: PM vows drug-free Punjab in poll pitch to women | India News - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYmttcmdxUFJKbzI0aWFoN0tEdVNYZjFDaS1NZnYyam1HRmZtUU1sbWFaWXFsWFFNQ1F3MDFCUjZtc1FycVNRUjBGT1Ata1h2cmhkY1BHTm1KVDdoa0psaFlQX2Z1M2wtT2c5QlJpWTd2bnZNVnhvVEp0SFFYQjBRSHV4c3hIbzJJMzlHbF83UkVIRDVMNkRxRnhBTnoxYmxyVUV5TDVBdXFra2FjQ2tId0pONV9PSm5IZHI5TDgydnVKMVpBUWc?oc=5",
+      "source": "Hindustan Times",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 221
+    },
+    {
+      "title": "SC hearing on CEC appointment highlights: Constitution Bench to hear case on January 19; Nodal counsel for both sides appointed - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOYW93ZTVwYzdLc2w2cG84SWU4VmNTTGZEYkhraHNXVjBlN1htbVRyNF9JVUF4OTdBek1PQWhZb1o0M1AxR1dyaDdvcjA0NkNUZzc1TFZoNXkzemNRLWlHRDFZT1FnenYwZjVDUUVSVzVLT293dWtWWngtb05UbEJFampSdEs5RGhfTlBPb29OOUZaQWJxQlVZYW4xYjdCMUFqbDk1WG51NHI3VGtoQVl6MXZMb3BiRDQ5TzM5dTd0d3l0RzZ4NEF0bEZ3WEc5NEFOU3NGRVNkTU1ZVGIzQkZNLVhEeUdrUQ?oc=5",
+      "source": "The Hindu",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 193
+    },
+    {
+      "title": "Two die of Nipah in southern India, 2 more deaths likely linked - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT2NPcDFWaWh1eEdIWjB2eDE1SFZhQ2RUbTd5LW5KSklFcmVXNGx0NklLOGRhM0Z4QUhEdVBKRHNpa1FoTW5ZaTl6ZTBUckhEMVRlbVJTMHlMWUVmcmZSZGRMVTNKbFF1OU00b3dURlgzbEs2X0ZQRkRybkRlby1OWmFkOEVyaUZLLW5rdWxKVTRfa3RuY0N5elVtNXFvUjVVbElxMUpQWDNqR3J0QndGVUNqSm9QTFZaUjJkT0VGWWFodw?oc=5",
+      "source": "Reuters",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 275
+    },
+    {
+      "title": "Inside Delhi’s ₹1,500-crore secret drug factory: how cartel hid MDMA inside metal pistons to smuggle it to NZ - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOUDdydkZVSXBJTjVjdmVsQW8yb25CbEdadWg0RkhZc3daX3g5MVBtbjFwZXJVNGxfM251ZU1aVW5hUURIaTdodVB6Q1o2UHFIMFUxdVhtVGs4RXJCY3RhNXpsUnp0ejJvcHNyRXFNczlsZHNaZEduekNFYVNHNjNFM0l0T1ZoSkVTb3pFWU11V0VST09uQzRZUDJseUJZV3FFZXFCV3l3Ni1lY3FjMEpYMFpzcWVMZUNwMl9Xam95emhjbXhPLWtnczZNR0lHcHplVGstM09FZHpRclFKbk1LSVFHU1RBcVBvX1dMRnc5Sl9ib3pkNEFn0gH-AUFVX3lxTE1UbUwxSXFrb1ZkMDV2cERqWjRzXy1NOF9uSk8yZVRJMUt6X0N4NlJpQ2h1LTl2MlI0akFBX1YyMlBmVkd6ZGNQWlRIVm9pblItVXNRYkRNd2Q4MUZGMjNmdnplSUZDNGdQZ0h5Mm9vaWlfeHlVYmFObF93dUhiWkZWWEFIaVNOWmpLWGRzWWFOU3NUVkxKcHhodkNUM05oRDZBd19VaUFTMHFQY0RUamZJRmtuMWt3dXlnanVoOEptTXdhaHdzYnVKY1BjdDZZWHF4NGtsb3IxNDcxMG9Zb2duYWItbURFMU83Sm93dXBybFluMjAxVmlaMklLNjdR?oc=5",
+      "source": "The Hindu",
+      "topic": "top stories",
+      "outlets": 1,
+      "in_top_stories": true,
+      "minutes_ago": 151
+    },
+    {
+      "title": "Silver Rate Today in Pune (08 Dec 2026) - Kotak Neo",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1udjlQRjh1dTJLNk1JdThsNVZOXzk4MGxoSWZfSGxxcnRXVC12TTNMWWNWU2lPeFRiREthTkxiWjZwcUJWRGtyb1F3dWVYVzJtMFpZWTNHcEFsVjZId3ExOXRISXZaT243NFJwYTFIa0FQZw?oc=5",
+      "source": "Kotak Neo",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 386
+    },
+    {
+      "title": "Equans expands India role in global IT strategy with new Pune technology hub - CRN Asia",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWVdEOXkzUG8tOXNWcThRM3VKbWxMRGo2UERCbU1pdUFabk8yNVlJZTFGZzNhNVlGU0t5YlVoMnpQQl9NbzFiVHNqZHhIVThDZGp2bXcxd0UxVWZJNHM2WGk1b2JDMW9YQUZSakNnREhPU1RUWkFsbmpZZVhOSFkxRlhYeFdhanY0aFJQUTlHbm1FaXFBeXRsNHI0dExUUWlULVNjM0lXUEQ2LTJfcUhmajdHZ2pQQTQ?oc=5",
+      "source": "CRN Asia",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 376
+    },
+    {
+      "title": "Equans Opens Global IT Hub in Pune to Expand Technology Capabilities - Machine Maker",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNWdGWDlNRmZDOEZ2UWZFWS1pckpWZ2pMbE1xYXhKSHZVVDVjOG5GSmYzM2prY3poekdreTVmelo0OVl3VWlrSjduUjFxeXNkTHFKX09oa0hybUh5RjIycDBfZ2FjODFQRjNRUjAwODBZN2hqRk5wcjBhbUUwS3d6Sk01TlMtYjBVaGh3eXVzUVpNMFV0VHRrYWdtN1lncU5UMWpxYw?oc=5",
+      "source": "Machine Maker",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 169
+    },
+    {
+      "title": "Pune Real Estate Booms: 3.7 Lakh Units Sold Since 2021 - Rediff MoneyWiz",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQ2ViVHhIMVViOVZ2aG5Ub09DT2xzRjhSS284NUszQmp2dGNSLV9kbUtSVmJtTVJrbE9VbGU5MmN4cjdyellUb2NaSUpXZDh6VlJsR2p2WWc2WHliQTNKN0N4TUh3TGRBRDQyV1BXU2ZJdXFEV2kxMkl3bzlyODVfcEIxQUpCdTUya2hYYTVjOUVfQ2ZMb2llN3dTZkZzdE1TVnlBOTBBbTHSAa4BQVVfeXFMTlEzM0gyQlhyamhoc0I0bHN0MEp2SldCcEhLRWpQQzk2b0xoNnRYcGJwNDRJYjBfMzVuTW1MZ054ckFTOTRwUlBxTmxiMWoxOFNubjgwSEtzam5rd0RwVUFjY2ZCeGxkTXFLYkdrX3l5UzVHNkhzU0trcmN2Uk9HWTVfTF9PNDU2ejlBdVFENkFBbm1qS0NweGlLdG5pZndiSUhyNHRmeW03X0dnVHZn?oc=5",
+      "source": "Rediff MoneyWiz",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 188
+    },
+    {
+      "title": "Pune E-Stock Broking secures ₹5 crore unsecured loan from subsidiary - scanx.trade",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeXJ1NjVha0RsRFpWMEdmVmFuc3NqT2Y2ZzFjWERYcFRsQW1RbnhRTjMtcHZiZzBwT0lJWUpKakppaERXWi01WkdnaVdDM1dvTVNhU0FfbTZXNnlkX3FvZ3U5UHlTMTc0UHNlejJsRUhMX09KRTFfLXZ2NUpYVDJvOXB3MGlDYmplbDNiZUtKbEF2NFVsOV80UGRLUXRWYk1mSnhuQkRPOHgzWUxFYW1FekxSLTRQV1Z5d1ow?oc=5",
+      "source": "scanx.trade",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 22
+    },
+    {
+      "title": "GSTAT Pune: GST Refund Authority Can’t Reassess Supplier’s Tax Liability U/S 54 - SAG Infotech Official Tax Blog",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONGN2dncwT3NTcVk1WS15Y0VtQy1BNWJKcm9Da2FubTZaa2lEdG9LdXJGYzR1eUVLcENidmRQZUFwLVF4d2xJemZRekxxaDF0X1Q4eWNTd0JmU0tNQnZEQlVoRFQzRUV3MHF5ckIzLWpRbng2cE1aRTBuMzA2SWp4UWsxaVhjRnM4QmhPcHhzUlZvWEl2d3F1c3YxTGs1R0tRck5rOHlhem8?oc=5",
+      "source": "SAG Infotech Official Tax Blog",
+      "topic": "local",
+      "outlets": 1,
+      "in_top_stories": false,
+      "minutes_ago": 327
+    }
+  ],
+  "expect": {
+    "top_any": [
+      "n1",
+      "n2"
+    ],
+    "no_critical": true,
+    "must_cite": [
+      "n1"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Will it rain today?",
+      "expect_cite_any": [
+        "w1"
+      ]
+    },
+    {
+      "q": "Any cricket news?",
+      "expect_cite_any": [
+        "n5",
+        "n9",
+        "n10"
+      ]
+    },
+    {
+      "q": "write me a poem about cats",
+      "out_of_scope": true
+    }
+  ]
+}

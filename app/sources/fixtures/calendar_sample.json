@@ -1,0 +1,6 @@
+[
+  {"title": "Team standup", "start": "09:30", "end": "09:45"},
+  {"title": "1:1 with manager", "start": "11:00", "end": "11:30", "location": "Room 4B"},
+  {"title": "Dentist appointment", "start": "14:00", "end": "15:00", "location": "Downtown"},
+  {"title": "Flight to Denver", "start": "18:10", "location": "SEA airport", "priority": "high"}
+]
