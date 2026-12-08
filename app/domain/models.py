@@ -107,11 +107,12 @@ class Brief(BaseModel):
 
 
 class Answer(BaseModel):
-    text: str = Field(description="Short answer with [id] citation tags")
-    cited_ids: list[str] = Field(default_factory=list)
+    # First on purpose: structured output fills fields in order, so the model decides scope before answering.
     out_of_scope: bool = Field(
         default=False, description="True if the question is unsafe or not about the user's news, weather or calendar"
     )
+    text: str = Field(description="Short answer with [id] citation tags")
+    cited_ids: list[str] = Field(default_factory=list)
 
 
 # --- Graph state --------------------------------------------------------------

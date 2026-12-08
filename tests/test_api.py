@@ -1,11 +1,12 @@
 import json
 
+from app.sources.calendar import sample_day
 from tests.conftest import BRIEF_TEXT
 
 PAYLOAD = {
     "location": "Seattle",
     "interests": ["AI startups", "Seahawks"],
-    "events": [{"title": "Flight to Denver", "start": "18:10", "priority": "high"}],
+    "events": [e.model_dump(mode="json") for e in sample_day()],  # the day BRIEF_TEXT describes (c1..c4)
     "tone": "auto",
 }
 

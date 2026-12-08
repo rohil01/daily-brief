@@ -1,10 +1,76 @@
-"""input_guard (before any fetch) and output_guard (after write_brief, can trigger one rewrite)."""
+"""input_guard (before any fetch) and output_guard (after write_brief, can trigger one rewrite).
+
+output_guard runs the plug-in output guardrails (text only) plus two checks that need the graph state,
+so they live here rather than in app/guardrails: the brief must open with a top-ranked item, and every
+number in a cited sentence must appear in the items it cites.
+"""
+
+import re
 
 from app.domain.models import BriefState
+from app.graph import prompts
 from app.graph.nodes import timed
+from app.graph.nodes.write import CITATION
 from app.guardrails import run
 
 MAX_ATTEMPTS = 2
+LEAD_TOP_N = 3
+SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
+# Skips labels glued to letters (Q4, H1, 5G) but keeps ordinals (3rd) and units after a space (68 km/h).
+NUMBER = re.compile(r"(?<![A-Za-z\d])\d[\d,]*(?:[.:]\d+)?(?!(?!(?:st|nd|rd|th)\b)[A-Za-z])")
+
+
+def _norm(num: str) -> str:
+    """09:30 == 9:30, 1,500 == 1500, 6.0 == 6."""
+    parts = re.split(r"([.:])", num.replace(",", ""))
+    parts = [p.lstrip("0") or "0" if p not in ".:" else p for p in parts]
+    out = "".join(parts)
+    return out[:-2] if out.endswith(".0") else out
+
+
+def numbers_in(text: str) -> set[str]:
+    return {_norm(n) for n in NUMBER.findall(CITATION.sub("", text))}
+
+
+def with_12h(nums: set[str]) -> set[str]:
+    """Items use 24-hour times; a brief may say "6:10 PM" for 18:10."""
+    extra = set()
+    for n in nums:
+        h, sep, m = n.partition(":")
+        if sep and h.isdigit() and int(h) != 12:
+            extra.add(f"{int(h) % 12 or 12}:{m}")
+    return nums | extra
+
+
+def lead_problem(state: BriefState) -> str | None:
+    """The first cited item must be one of the top-ranked items. Opening with the weather is also fine,
+    unless something is critical."""
+    first = CITATION.search(state.brief.text)
+    top = [r.id for r in state.ranked[:LEAD_TOP_N]]
+    allowed = set(top)
+    if state.weather and not any(r.priority == "critical" for r in state.ranked):
+        allowed.add(state.weather.id)
+    if not first or not top or first.group(1) in allowed:
+        return None
+    return f"the brief opens with [{first.group(1)}], but it must open with a top-ranked item ({', '.join(top)})"
+
+
+def number_problems(state: BriefState) -> list[str]:
+    """Every number in a cited sentence must appear in a cited item (or the date/time context)."""
+    items = {m.group(1): line for line in prompts.render_items(state).splitlines()
+             if (m := re.match(r"\[([a-z]\d+)\]", line))}
+    context = numbers_in(prompts.render_context(state))
+    problems = []
+    for sentence in SENTENCE.split(state.brief.text):
+        cited = [i for i in CITATION.findall(sentence) if i in items]
+        if not cited:
+            continue
+        allowed = with_12h(context.union(*(numbers_in(items[i]) for i in cited)))
+        missing = sorted(numbers_in(sentence) - allowed)
+        if missing:
+            ids = ", ".join(f"[{i}]" for i in cited)
+            problems.append(f'"{CITATION.sub("", sentence).strip()[:90]}": {", ".join(missing)} not found in {ids}')
+    return problems
 
 
 @timed
@@ -33,6 +99,11 @@ async def input_guard(state: BriefState) -> dict:
 @timed
 async def output_guard(state: BriefState) -> dict:
     text, report = run("output", state.brief.text, raise_on_block=False)
+    if lead := lead_problem(state):
+        report.append({"guard": "lead_order", "stage": "output", "action": "block", "reason": lead})
+    if nums := number_problems(state):
+        reason = "cite the item that holds each number: " + "; ".join(nums)
+        report.append({"guard": "cited_numbers", "stage": "output", "action": "block", "reason": reason})
     blocked = next((r for r in report if r["action"] == "block"), None)
     if blocked and state.attempts < MAX_ATTEMPTS:
         return {"rewrite_reason": blocked["reason"], "guard_report": report}

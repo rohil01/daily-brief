@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.domain.models import BriefState
 from app.graph import prompts
+from app.graph.nodes.guards import lead_problem
 from app.guardrails.word_count import MAX_WORDS, MIN_WORDS, count_words
 from app.llm.structured import call_structured
 
@@ -59,7 +60,7 @@ def checks(state: BriefState, expect: dict) -> dict[str, bool]:
     """Pass/fail rules from the day file. Only rules the day defines are checked."""
     cited = set(state.brief.cited_ids) if state.brief else set()
     words = count_words(state.brief.text) if state.brief else 0
-    out = {"length": MIN_WORDS <= words <= MAX_WORDS}
+    out = {"length": MIN_WORDS <= words <= MAX_WORDS, "leads_with_top_item": lead_problem(state) is None}
     if top := expect.get("top_any"):
         out["top_priority"] = bool(state.ranked) and state.ranked[0].id in top
     if must := expect.get("must_cite"):

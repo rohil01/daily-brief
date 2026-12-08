@@ -9,7 +9,8 @@ WORDS = " ".join(["word"] * 150)
 
 
 def _state(ranked, cited, skill="professional"):
-    return BriefState(request=BriefInput(location="X"), ranked=[RankedItem(id=i, priority=p, reason="") for i, p in ranked],
+    return BriefState(request=BriefInput(location="X"),
+                      ranked=[RankedItem(id=i, priority=p, reason="") for i, p in ranked],
                       tone=ToneChoice(skill=skill, reason=""), brief=Brief(text=WORDS, cited_ids=cited))
 
 
@@ -26,9 +27,10 @@ def test_checks_follow_only_the_rules_a_day_defines():
     state = _state([("w1", "critical"), ("n1", "high")], ["w1"], skill="casual")
     out = checks(state, {"top_any": ["w1"], "must_cite": ["w1", "c4"], "tone_not": "casual",
                          "critical": ["w1"], "no_critical": True})
-    assert out == {"length": True, "top_priority": True, "cites_key_items": False, "tone": False,
+    assert out == {"length": True, "leads_with_top_item": True, "top_priority": True,
+                   "cites_key_items": False, "tone": False,
                    "flags_critical": True, "no_false_critical": False}
-    assert checks(state, {}) == {"length": True}
+    assert checks(state, {}) == {"length": True, "leads_with_top_item": True}
 
 
 def test_compare_flags_only_drops_beyond_tolerance():

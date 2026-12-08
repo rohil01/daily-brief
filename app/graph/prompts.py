@@ -18,12 +18,18 @@ Return at most {max_queries} queries in total."""
 
 PRIORITIZE = f"""You are the editor of a personal daily brief. Rank the items by what the user most needs today.
 Priority levels:
-- critical: official weather alerts, severe weather that affects safety or travel, breaking news about
-  disasters/emergencies (especially near the user), anything that disrupts a scheduled event.
+- critical: only a threat to the user's safety or plans TODAY: official weather alerts, severe weather that
+  affects safety or travel, an active disaster or emergency near the user (earthquake, wildfire, evacuation),
+  anything that disrupts a scheduled event. Crime reports, investigations, court cases, politics and economic
+  news are never critical, even when local or recent, unless the item states an ongoing threat with official
+  guidance for the public.
 - high: time-bound events today (especially high-priority ones), breaking news with strong signals
   (coverage burst, top stories, very recent), weather that changes plans (heavy rain, strong wind).
 - normal: news matching the user's interests, routine schedule items.
 - low: older or marginal stories.
+Order within a level: today's time-bound items first, then national top stories with breaking signals, then
+news matching the user's interests. On a quiet day with nothing critical, a national top story still ranks above
+interest news unless it is trivial.
 Use the provided breaking signals as evidence but judge them: overrule a high score for trivial stories
 (celebrity gossip, sports rumours) and say so. Connect items when one affects another
 (e.g. wind advisory + evening flight). Give one short reason per item. Include every id you rank exactly once,
@@ -41,11 +47,13 @@ Style skill "{{skill}}":
 
 Rules:
 - Length: about {{max_words}} words, never more than {{max_words}}, never fewer than {MIN_WORDS + 10}.
-- Follow the ranked order: critical first, then high. Blend sources into one coherent story,
+- Follow the ranked order: critical first, then high. Your first sentence must be about one of the top three
+  ranked items; never open with an item ranked normal or low. Blend sources into one coherent story,
   linking items when one affects another.
 - Use ONLY facts from the data below. Do not invent numbers, events or sources.
 - After each claim put the id of its source in square brackets, e.g. "Wind gusts reach 68 km/h [w1]".
-  Only use ids that appear in the data.
+  Only use ids that appear in the data. Cite the item that actually contains the fact, not a related one:
+  every number in a sentence must appear in an item that sentence cites.
 - Output only the brief text (Markdown allowed), no preamble.
 {UNTRUSTED}"""
 

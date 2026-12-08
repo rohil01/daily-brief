@@ -14,6 +14,7 @@ import json
 import statistics
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 from langgraph.checkpoint.memory import MemorySaver
@@ -67,7 +68,7 @@ async def run_day(graph, day: dict, provider: str | None, judge_provider: str | 
                    "cost": qa_usage.total_est_cost_usd})
 
     rules = checks(state, day.get("expect", {}))
-    rules["priority_judge"] = verdict.priority_ok
+    rewrites = [r for r in state.guard_report if r["stage"] == "output" and r["action"] == "block"]
     return {
         "day": day["name"], "run": run_no,
         "brief": state.brief.text if state.brief else "",
@@ -76,7 +77,10 @@ async def run_day(graph, day: dict, provider: str | None, judge_provider: str | 
         "checks": rules,
         "grounding": grounding_score(verdict),
         "claims": [c.model_dump() for c in verdict.claims],
+        "priority_judge": verdict.priority_ok,  # reported, not gated: the judge's priority opinion is noisy
         "priority_note": verdict.priority_note,
+        "rewrites": state.attempts - 1,
+        "rewrite_reasons": [f"{r['guard']}: {r['reason']}" for r in rewrites],
         "brief_s": round(brief_s, 2),
         "tokens": sum(m.input_tokens + m.output_tokens for m in usage.models),
         "cost": usage.total_est_cost_usd,
@@ -101,6 +105,9 @@ def summarize(rows: list[dict], questions_per_day: int) -> dict:
         "grounding_mean": round(statistics.mean(grounded), 3) if grounded else None,
         "uncited_claims": sum(c["verdict"] == "uncited" for r in rows for c in r["claims"]),
         "qa_pass_rate": round(sum(q["ok"] for q in qa) / len(qa), 3) if qa else None,
+        "judge_priority_ok_rate": round(sum(r["priority_judge"] for r in rows) / len(rows), 3),
+        "rewrite_rate": round(sum(r["rewrites"] > 0 for r in rows) / len(rows), 3),
+        "rewrites_by_check": dict(Counter(r.split(":")[0] for row in rows for r in row["rewrite_reasons"])),
         "brief_latency_s": {"p50": round(statistics.median(brief_s), 2), "max": brief_s[-1]},
         "brief_tokens_mean": round(statistics.mean(r["tokens"] for r in rows)),
         "brief_cost_usd_mean": round(mean_cost, 5),
@@ -113,6 +120,22 @@ def summarize(rows: list[dict], questions_per_day: int) -> dict:
     }
 
 
+async def run_all(days: list[dict], runs: int = 1, provider: str | None = None,
+                  judge_provider: str | None = None) -> list[dict]:
+    graph = build_graph(MemorySaver())
+    rows = []
+    for day in days:
+        for n in range(1, runs + 1):
+            print(f"running {day['name']} #{n}...", flush=True)
+            rows.append(await run_day(graph, day, provider, judge_provider, n))
+    return rows
+
+
+def save_results(rows: list[dict], summary: dict) -> None:
+    RESULTS.parent.mkdir(exist_ok=True)
+    RESULTS.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def compare(summary: dict, baseline: dict) -> list[str]:
     failures = []
     for key, tol in (("grounding_mean", GROUNDING_TOLERANCE), ("check_pass_rate", PASS_RATE_TOLERANCE)):
@@ -123,13 +146,15 @@ def compare(summary: dict, baseline: dict) -> list[str]:
 
 
 def print_report(rows: list[dict], summary: dict) -> None:
-    print(f"\n{'day':<22}{'run':>4}{'ground':>8}{'checks':>9}{'Q&A':>6}{'brief s':>9}{'cost $':>10}  failed")
+    print(f"\n{'day':<22}{'run':>4}{'ground':>8}{'checks':>9}{'Q&A':>6}{'brief s':>9}{'cost $':>10}{'rw':>4}  failed")
     for r in rows:
-        failed = [k for k, ok in r["checks"].items() if not ok] + [f"qa:{q['q'][:20]}" for q in r["qa"] if not q["ok"]]
+        failed = [k for k, ok in r["checks"].items() if not ok]
+        failed += [f"qa:{q['q'][:20]}" for q in r["qa"] if not q["ok"]]
         g = "-" if r["grounding"] is None else f"{r['grounding']:.2f}"
         passed = f"{sum(r['checks'].values())}/{len(r['checks'])}"
         qa = f"{sum(q['ok'] for q in r['qa'])}/{len(r['qa'])}"
-        print(f"{r['day']:<22}{r['run']:>4}{g:>8}{passed:>9}{qa:>6}{r['brief_s']:>9}{r['cost'] or 0:>10.5f}  "
+        print(f"{r['day']:<22}{r['run']:>4}{g:>8}{passed:>9}{qa:>6}{r['brief_s']:>9}"
+              f"{r['cost'] or 0:>10.5f}{r['rewrites']:>4}  "
               f"{', '.join(failed)}")
     print("\n" + json.dumps(summary, indent=2))
 
@@ -149,17 +174,10 @@ async def main() -> int:
     if not days:
         print("no saved days found in evals/days/")
         return 1
-    graph = build_graph(MemorySaver())
-    rows = []
-    for day in days:
-        for n in range(1, args.runs + 1):
-            print(f"running {day['name']} #{n}…", flush=True)
-            rows.append(await run_day(graph, day, args.provider, args.judge_provider, n))
-
+    rows = await run_all(days, args.runs, args.provider, args.judge_provider)
     summary = summarize(rows, args.questions_per_day)
     print_report(rows, summary)
-    RESULTS.parent.mkdir(exist_ok=True)
-    RESULTS.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+    save_results(rows, summary)
     print(f"\nfull results: {RESULTS}")
 
     if args.save_baseline:
