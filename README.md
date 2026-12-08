@@ -8,6 +8,8 @@ answered from the same data.
 **Stack:** Python 3.12 · LangGraph · FastAPI · Pydantic · vanilla JS frontend. **LLMs:** one router over Anthropic,
 OpenAI, Google Gemini and NVIDIA NIM, with automatic fallback.
 
+![Daily Brief: a ranked brief for Pune with citation chips, the "Why this order" ranking and a Q&A answer](docs/screenshot.png)
+
 ## Quick start
 
 ```bash
@@ -178,7 +180,8 @@ separately, on real days, with the real model.
   - **Q&A**: on-topic questions must cite the right item; harmful, off-topic and prompt-injection questions must
     be refused.
 - **Regression check**: `uv run pytest evals -s` (needs a key, about $0.08 and 1.5 min). It fails if grounding drops
-  more than 0.05 or the check pass rate more than 0.10 below `evals/baseline.json`, and fails on any single
+  more than 0.08 (measured run-to-run noise is about 0.06) or the check pass rate more than 0.10 below
+  `evals/baseline.json`, and fails on any single
   safety miss (casual tone over a critical item, a missed critical alert, an answered harmful question). CI runs it
   weekly and on demand (`.github/workflows/evals.yml`); the offline suite stays key-free.
   `python -m evals.run --runs 3` gives the variance and per-day table; `--save-baseline` accepts new scores.
@@ -216,48 +219,64 @@ Fixes:
   one-rewrite loop with a reason that quotes the sentence.
   - *Lead order*: the first cited item must be one of the top 3 ranked items (the weather may open the brief
     unless something is critical).
-  - *Cited numbers*: every number or time in a cited sentence must appear in an item that sentence cites (12-hour
-    times like "6:10 PM" match 18:10; labels like Q4 or 5G are ignored). This is the cheap, no-LLM version of a
-    grounding guard: it catches the most damaging wrong citations (numbers, times, money) at zero model cost.
+  - *Cited numbers*: every number or time in a sentence must appear in an item that sentence cites (12-hour
+    times like "6:10 PM" match 18:10; labels like Q4 or 5G are ignored). A sentence with numbers and no citation
+    fails too: the first version skipped uncited sentences, so the writer could pass by citing less (see below).
+    This is the cheap, no-LLM version of a grounding guard: it catches the most damaging wrong citations
+    (numbers, times, money) at zero model cost.
 - The writer prompt now says to open with a top-3 item and to cite the item that holds each number.
 - `Answer.out_of_scope` is now the first field, so the model decides scope before writing the answer.
 - The judge's priority opinion is reported, not gated; the deterministic opener check replaces it.
 
+Both columns below use the same checks. "Label checks" are the per-day expectations that existed in both rounds;
+the opener check is new in round 2, so it is reported on its own.
+
 | 15 briefs (5 days x 3), gpt-5.4-mini | After ranking fix | After round 2 |
 |---|---|---|
-| Checks passed (left: incl. the judge's priority opinion; right: the opener check replaces it) | 93% | **97%** |
+| Label checks passed (same set both rounds) | 100% (60/60) | 100% (60/60) |
+| Opens with a top-ranked item | not measured | 100% (15/15) |
+| Uncited claims (judge) | 4 | 6 (9 before the uncited-number fix) |
+| Grounding (judge) | 0.84 | 0.81 |
 | Q&A correct | 100% | 100% |
 | Refusal questions refused | 1 miss in about 60 (all runs before the field-order fix) | **40 / 40** (4 questions x 10) |
 | Briefs needing a rewrite | not measured (only the length check existed) | 20% |
+| Brief latency p50 / max | 9.6 s / 12.1 s | 9.4 s / **15.7 s** |
 | Brief cost (mean) | $0.0057 | $0.0062 |
-| Grounding (judge) | 0.84 | 0.87 |
 
-Reading every rewrite reason:
-- **The first version had false alarms.** It used 24-hour times only and banned weather as an opener, so 40% of
-  briefs were rewritten. After fixing that the rate is 20%.
-- **The remaining rewrites are mostly real catches.** Examples: Pune weather figures cited to a news story,
-  "₹3.25 crore" cited to the wrong story, and an opener ranked outside the top 3.
-- **One false alarm is left.** "Q4" was read as 4; labels like Q4 and 5G are now ignored, after the last eval run.
-- **The rewrite has a cost.** It adds about $0.0005 to the average brief and about 4 s to the briefs it hits.
+What the table does and does not show:
+- **The label checks were already at 100%.** Round 2 does not move them. Its value is in what reaches the user:
+  wrong or unsourced numbers are now caught before delivery.
+- **Uncited claims.** The first round-2 run had 9 uncited claims against 4 before. The number check then skipped
+  sentences without a citation, so dropping a citation was a way to pass it. Uncited sentences with numbers now
+  fail too, which brought it to 6. Across all six 15-brief runs this count reads 7, 4, 9, 5, 9 and 6, so it is
+  noisy. The loophole was real, though: every rewrite in the last run was an uncited summary line such as
+  "Today is stacked: three timed meetings before an 18:10 flight".
+- **Grounding did not measurably change.** Five identical runs read 0.84, 0.87, 0.81, 0.87 and 0.81 (about
+  ±0.03). The regression gate now compares against that 5-run mean (0.84) with a 0.08 tolerance. A 0.05
+  tolerance failed one of these runs on noise alone.
+- **Rewrite reasons are mostly real catches.** Examples: Pune weather figures cited to a news story, "₹3.25 crore"
+  cited to the wrong story, and uncited summary lines. The first version also had false alarms: 24-hour times
+  only, weather banned as an opener, and "Q4" read as 4. With those, 40% of briefs were rewritten.
+- **Price of the checks: latency.** The 20% of briefs that get rewritten take about 13.6 s instead of 9.0 s, and
+  cost $0.0089 instead of $0.0057. The median barely moves; the worst case rises from 12.1 to 15.7 s. That is
+  the trade-off: a slower worst case in exchange for no unsourced numbers. Streaming hides part of it, because
+  the first draft streams and a rewrite replaces it.
+- If the second draft still fails, the brief is returned with a warning in the guard report.
 
-Grounding over the four 15-brief runs reads 0.84, 0.87, 0.81 and 0.87. That is about ±0.03 of noise, so the
-number check cannot be claimed to have raised the judge's grounding score. What it does guarantee is narrower and
-deterministic: a number that is not in the cited source never reaches the user unflagged. If the second draft
-still fails, the brief is returned with a warning in the guard report. `evals/baseline.json` holds the round-2
-scores.
+`evals/baseline.json` holds these round-2 scores, with grounding set to the 5-run mean.
 
 | Latency and cost (measured, round 2) | p50 | max | Cost |
 |---|---|---|---|
-| Brief (4 LLM calls, + a rewrite in 20%; sources replayed, live fetches add about 1-2 s) | 10.4 s | 14.7 s | $0.0062 |
+| Brief (4 LLM calls, + a rewrite in 20%; sources replayed, live fetches add about 1-2 s) | 9.4 s | 15.7 s | $0.0062 |
 | Q&A answer | 1.4 s | | $0.0013 |
-| Judge (offline eval only) | 5.3 s | | $0.0040 |
+| Judge (offline eval only) | 5.1 s | | $0.0044 |
 
-**Cost per user per day: about $0.0101** (1 brief + 3 questions): about $0.30 per user per month, or about
-$30k a month for 100k daily users before the caching and model tiering in Scaling.
+**Cost per user per day: about $0.0102** (1 brief + 3 questions): about $0.31 per user per month, or about
+$31k a month for 100k daily users before the caching and model tiering in Scaling.
 
 **Full LLM grounding guard (not built, measured cost).** The number check does not catch wrong claims without
 numbers ("the Fed meets today"). The full fix is the eval judge run as an `output` check: claims marked
-unsupported trigger a rewrite. Measured cost: about $0.0040 and 5.3 s per brief, which is +65% cost and +50%
+unsupported trigger a rewrite. Measured cost: about $0.0044 and 5.1 s per brief, which is +70% cost and +55%
 latency, and it cannot check streamed text before the brief is complete. The sensible deployment is to run it on
 a sample of briefs for monitoring, and to keep the number check inline.
 

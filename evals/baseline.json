@@ -1,26 +1,28 @@
 {
   "briefs": 15,
-  "check_pass_rate": 0.973,
-  "grounding_mean": 0.868,
-  "uncited_claims": 9,
+  "check_pass_rate": 1.0,
+  "label_check_pass_rate": 1.0,
+  "opener_ok_rate": 1.0,
+  "grounding_mean": 0.841,
+  "uncited_claims": 6,
   "qa_pass_rate": 1.0,
-  "judge_priority_ok_rate": 0.467,
+  "judge_priority_ok_rate": 0.6,
   "rewrite_rate": 0.2,
   "rewrites_by_check": {
-    "cited_numbers": 3,
-    "word_count": 1,
-    "lead_order": 2
+    "word_count": 2,
+    "cited_numbers": 4
   },
   "brief_latency_s": {
-    "p50": 10.38,
-    "max": 14.71
+    "p50": 9.42,
+    "max": 15.74
   },
-  "brief_tokens_mean": 4075,
-  "brief_cost_usd_mean": 0.0062,
-  "qa_latency_s_p50": 1.37,
-  "qa_cost_usd_mean": 0.0013,
-  "judge_latency_s_p50": 5.31,
-  "judge_cost_usd_mean": 0.00398,
-  "cost_per_user_day_usd": 0.0101,
-  "cost_per_user_day_assumes": "1 brief + 3 questions"
+  "brief_tokens_mean": 4101,
+  "brief_cost_usd_mean": 0.00625,
+  "qa_latency_s_p50": 1.31,
+  "qa_cost_usd_mean": 0.00132,
+  "judge_latency_s_p50": 5.06,
+  "judge_cost_usd_mean": 0.00436,
+  "cost_per_user_day_usd": 0.01022,
+  "cost_per_user_day_assumes": "1 brief + 3 questions",
+  "grounding_mean_note": "mean of 5 identical 15-brief runs [0.844, 0.874, 0.81, 0.868, 0.808]; single runs vary by about 0.06"
 }

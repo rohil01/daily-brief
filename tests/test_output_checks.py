@@ -29,8 +29,10 @@ def test_numbers_must_come_from_the_cited_item():
                                       '"Standup is at 10:15 .": 10:15 not found in [c1]']
 
 
-def test_date_and_time_context_and_uncited_sentences_are_allowed():
-    assert number_problems(_state("Tuesday 8 December, 07:00: rain at 85% [w1]. Leave by 17:00.")) == []
+def test_date_context_is_allowed_but_uncited_numbers_are_not():
+    assert number_problems(_state("Tuesday 8 December, 07:00: rain at 85% [w1]. Good morning.")) == []
+    # dropping the citation must not be a way to pass the check
+    assert number_problems(_state("Rain at 85% [w1]. Leave by 17:00.")) == ['"Leave by 17:00.": 17:00 has no citation']
 
 
 def test_brief_must_open_with_a_top_ranked_item():

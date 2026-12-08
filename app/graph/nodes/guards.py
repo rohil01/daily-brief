@@ -32,6 +32,12 @@ def numbers_in(text: str) -> set[str]:
     return {_norm(n) for n in NUMBER.findall(CITATION.sub("", text))}
 
 
+def as_written(sentence: str, normalised: set[str]) -> str:
+    """The numbers as the brief wrote them ("17:00", not "17:0"), for a readable rewrite reason."""
+    raw = [n for n in NUMBER.findall(CITATION.sub("", sentence)) if _norm(n) in normalised]
+    return ", ".join(dict.fromkeys(raw))
+
+
 def with_12h(nums: set[str]) -> set[str]:
     """Items use 24-hour times; a brief may say "6:10 PM" for 18:10."""
     extra = set()
@@ -56,7 +62,10 @@ def lead_problem(state: BriefState) -> str | None:
 
 
 def number_problems(state: BriefState) -> list[str]:
-    """Every number in a cited sentence must appear in a cited item (or the date/time context)."""
+    """Every number in a sentence must appear in an item that sentence cites (or the date/time context).
+
+    A sentence with numbers and no citation fails too; otherwise dropping the citation would pass the check.
+    """
     items = {m.group(1): line for line in prompts.render_items(state).splitlines()
              if (m := re.match(r"\[([a-z]\d+)\]", line))}
     context = numbers_in(prompts.render_context(state))
@@ -64,12 +73,14 @@ def number_problems(state: BriefState) -> list[str]:
     for sentence in SENTENCE.split(state.brief.text):
         cited = [i for i in CITATION.findall(sentence) if i in items]
         if not cited:
+            if uncited := numbers_in(sentence) - with_12h(context):
+                problems.append(f'"{sentence.strip()[:90]}": {as_written(sentence, uncited)} has no citation')
             continue
         allowed = with_12h(context.union(*(numbers_in(items[i]) for i in cited)))
-        missing = sorted(numbers_in(sentence) - allowed)
-        if missing:
+        if missing := numbers_in(sentence) - allowed:
             ids = ", ".join(f"[{i}]" for i in cited)
-            problems.append(f'"{CITATION.sub("", sentence).strip()[:90]}": {", ".join(missing)} not found in {ids}')
+            problems.append(f'"{CITATION.sub("", sentence).strip()[:90]}": {as_written(sentence, missing)} '
+                            f"not found in {ids}")
     return problems
 
 

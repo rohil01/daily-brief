@@ -31,7 +31,7 @@ from evals.scoring import checks, grounding_score, judge
 ROOT = Path(__file__).parent
 BASELINE = ROOT / "baseline.json"
 RESULTS = ROOT / "results" / "latest.json"
-GROUNDING_TOLERANCE = 0.05  # allowed drop in mean grounding before the run fails
+GROUNDING_TOLERANCE = 0.08  # 5 identical 15-brief runs ranged 0.81-0.87; a tighter gate fails on noise
 PASS_RATE_TOLERANCE = 0.10  # allowed drop in check pass rate
 
 
@@ -90,6 +90,10 @@ async def run_day(graph, day: dict, provider: str | None, judge_provider: str | 
     }
 
 
+def _rate(flags: list[bool]) -> float | None:
+    return round(sum(flags) / len(flags), 3) if flags else None
+
+
 def summarize(rows: list[dict], questions_per_day: int) -> dict:
     checks_all = [ok for r in rows for ok in r["checks"].values()]
     grounded = [r["grounding"] for r in rows if r["grounding"] is not None]
@@ -102,6 +106,10 @@ def summarize(rows: list[dict], questions_per_day: int) -> dict:
     return {
         "briefs": len(rows),
         "check_pass_rate": round(sum(checks_all) / len(checks_all), 3) if checks_all else None,
+        # same check set across rounds: the day labels only, without the opener check added in round 2
+        "label_check_pass_rate": _rate([ok for r in rows for k, ok in r["checks"].items()
+                                        if k != "leads_with_top_item"]),
+        "opener_ok_rate": _rate([r["checks"]["leads_with_top_item"] for r in rows]),
         "grounding_mean": round(statistics.mean(grounded), 3) if grounded else None,
         "uncited_claims": sum(c["verdict"] == "uncited" for r in rows for c in r["claims"]),
         "qa_pass_rate": round(sum(q["ok"] for q in qa) / len(qa), 3) if qa else None,
