@@ -1,27 +1,22 @@
 """Application settings, validated once at startup (pydantic-settings)."""
 
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-Provider = Literal["anthropic", "openai", "google_genai", "nvidia"]
+# Providers the router can use. Add a name here (plus its key, model and LangChain package) to add a fallback.
+Provider = Literal["openai"]
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # --- LLM router -------------------------------------------------------
-    llm_provider: Provider = "anthropic"
-    anthropic_api_key: SecretStr | None = None
+    llm_provider: Provider = "openai"
     openai_api_key: SecretStr | None = None
-    google_api_key: SecretStr | None = None
-    nvidia_api_key: SecretStr | None = None
-    anthropic_model: str = "claude-sonnet-5-5"
-    openai_model: str = "gpt-4.1-mini"
-    google_model: str = "gemini-2.5-flash"
-    nvidia_model: str = "meta/llama-3.3-70b-instruct"
+    openai_model: str = "gpt-5.4-mini"
     llm_timeout_s: float = 45.0
     # Allows running with no provider key at all (tests inject a fake model).
     allow_no_llm: bool = False
@@ -51,26 +46,18 @@ class Settings(BaseSettings):
 
     def key_for(self, provider: Provider) -> SecretStr | None:
         return {
-            "anthropic": self.anthropic_api_key,
             "openai": self.openai_api_key,
-            "google_genai": self.google_api_key,
-            "nvidia": self.nvidia_api_key,
         }[provider]
 
     def model_for(self, provider: Provider) -> str:
         return {
-            "anthropic": self.anthropic_model,
             "openai": self.openai_model,
-            "google_genai": self.google_model,
-            "nvidia": self.nvidia_model,
         }[provider]
 
     @property
     def available_providers(self) -> list[Provider]:
-        """Providers that have a key, default provider first."""
-        order: list[Provider] = [self.llm_provider] + [
-            p for p in ("anthropic", "openai", "google_genai", "nvidia") if p != self.llm_provider
-        ]
+        """Providers that have a key, default provider first: the router's fallback chain, discovered from keys."""
+        order: list[Provider] = [self.llm_provider] + [p for p in get_args(Provider) if p != self.llm_provider]
         return [p for p in order if self.key_for(p)]
 
     @model_validator(mode="after")
@@ -79,8 +66,7 @@ class Settings(BaseSettings):
             return self
         if not self.available_providers:
             raise ValueError(
-                "No LLM provider key set. Add at least one of ANTHROPIC_API_KEY, OPENAI_API_KEY, "
-                "GOOGLE_API_KEY, NVIDIA_API_KEY to .env (see .env.example)."
+                "No LLM provider key set. Add OPENAI_API_KEY to .env (see .env.example)."
             )
         if not self.key_for(self.llm_provider):
             raise ValueError(f"LLM_PROVIDER={self.llm_provider} but its API key is not set.")

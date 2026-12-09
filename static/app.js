@@ -39,7 +39,7 @@ function showSource(id) {
   const s = state.sources[id];
   const box = $("source-box");
   if (!s) { box.hidden = true; return; }
-  const link = s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open article ↗</a>` : "";
+  const link = /^https?:\/\//i.test(s.url || "") ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open article ↗</a>` : "";
   box.innerHTML = `<strong>[${esc(id)}] ${esc(s.label)}</strong><br>${esc(s.detail)}${link}`;
   box.hidden = false;
 }

@@ -1,5 +1,5 @@
-import anthropic
 import httpx
+import openai
 import pytest
 from tenacity import RetryCallState
 
@@ -19,7 +19,7 @@ def test_transient_classification():
     assert not is_transient(_status_error(404))
     assert not is_transient(_status_error(401))
     assert not is_transient(ValueError("bad json"))
-    assert is_transient(Exception("[503] Service Unavailable from NVIDIA endpoint"))
+    assert is_transient(Exception("[503] Service Unavailable from upstream endpoint"))
 
 
 @pytest.fixture
@@ -82,22 +82,31 @@ def test_retry_after_raises_the_wait(monkeypatch):
         get_settings.cache_clear()
 
 
-async def test_llm_transient_error_retried_then_auth_error_falls_back(script):
+async def test_llm_transient_error_retried_then_auth_error_falls_back(script, monkeypatch):
     from app.domain.models import ToneChoice
+    from app.llm import router
     from app.llm.structured import call_structured
 
-    req = httpx.Request("POST", "https://api.anthropic.com")
-    overloaded = anthropic.InternalServerError("overloaded", response=httpx.Response(529, request=req), body=None)
-    script.failures["anthropic"] = [overloaded, overloaded]
+    req = httpx.Request("POST", "https://api.openai.com")
+    overloaded = openai.InternalServerError("overloaded", response=httpx.Response(503, request=req), body=None)
+    script.failures["openai"] = [overloaded, overloaded]
     result = await call_structured(ToneChoice, [], None)
     assert result.skill == "casual"
-    assert [p for p, _ in script.calls] == ["anthropic"] * 3  # 2 transient failures + success
+    assert [p for p, _ in script.calls] == ["openai"] * 3  # 2 transient failures + success
 
+    auth = openai.AuthenticationError("bad key", response=httpx.Response(401, request=req), body=None)
     script.calls.clear()
-    auth = anthropic.AuthenticationError("bad key", response=httpx.Response(401, request=req), body=None)
-    script.failures["anthropic"] = [auth]
+    script.failures["openai"] = [auth]
+    with pytest.raises(openai.AuthenticationError):  # one provider: the error propagates to the caller
+        await call_structured(ToneChoice, [], None)
+    assert [p for p, _ in script.calls] == ["openai"]  # no retry on 401
+
+    # a second provider with a key is discovered as a fallback: no retry on 401, straight to it
+    monkeypatch.setattr(router, "available_providers", lambda: ["openai", "backup"])
+    script.calls.clear()
+    script.failures["openai"] = [auth]
     result = await call_structured(ToneChoice, [], None)
-    assert [p for p, _ in script.calls] == ["anthropic", "openai"]  # no retry on 401, straight to fallback
+    assert [p for p, _ in script.calls] == ["openai", "backup"]
 
 
 async def test_ttl_cache_drops_expired_and_caps_size():

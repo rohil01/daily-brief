@@ -1,4 +1,4 @@
-"""Offline test setup: fixture data, zero retry wait, scripted fake LLMs for two providers."""
+"""Offline test setup: fixture data, zero retry wait, scripted fake LLMs per provider."""
 
 import os
 import tempfile
@@ -7,11 +7,8 @@ import tempfile
 os.environ.update({
     "MOCK_DATA": "true",
     "ALLOW_NO_LLM": "true",
-    "LLM_PROVIDER": "anthropic",
-    "ANTHROPIC_API_KEY": "test-key",
+    "LLM_PROVIDER": "openai",
     "OPENAI_API_KEY": "test-key",
-    "GOOGLE_API_KEY": "",
-    "NVIDIA_API_KEY": "",
     "RETRY_MULTIPLIER_S": "0",
     "RETRY_MAX_WAIT_S": "0",
     "CHECKPOINT_DB": os.path.join(tempfile.mkdtemp(), "checkpoints.db"),
@@ -68,7 +65,7 @@ class ScriptedChat(BaseChatModel):
     """Fake chat model. `script(kind)` returns the response or raises; kind is a schema name or 'text'."""
 
     script: Callable[[str], Any]
-    provider: str = "anthropic"
+    provider: str = "openai"
 
     @property
     def _llm_type(self) -> str:

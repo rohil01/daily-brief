@@ -1,6 +1,7 @@
-"""Multi-provider LLM router: Anthropic, OpenAI, Google Gemini, NVIDIA NIM.
+"""LLM router over every configured provider (today only OpenAI; see `Provider` in app/config.py).
 
-Order: the requested provider (or LLM_PROVIDER), then every other provider that has a key.
+Order: the requested provider (or LLM_PROVIDER), then every other provider that has a key, so adding a
+provider to config makes it a fallback automatically. With one provider, its errors propagate to the caller.
 Each provider gets the shared transient-retry policy; when its retries are exhausted (or it
 fails non-transiently, e.g. bad key) the next provider takes over via with_fallbacks.
 """
@@ -41,10 +42,9 @@ def build_model(provider: Provider) -> BaseChatModel:
 def _cached_model(provider: Provider) -> BaseChatModel:
     # One client per provider for the process: reuses its HTTP connection pool across calls.
     s = get_settings()
-    kwargs: dict = {"temperature": 0.3, "api_key": s.key_for(provider).get_secret_value()}
-    if provider != "nvidia":  # ChatNVIDIA has no retry/timeout knobs
-        kwargs |= {"max_retries": 0, "timeout": s.llm_timeout_s}  # our retry policy only, no double retry
-    return init_chat_model(s.model_for(provider), model_provider=provider, **kwargs)
+    return init_chat_model(s.model_for(provider), model_provider=provider, temperature=0.3,
+                           api_key=s.key_for(provider).get_secret_value(),
+                           max_retries=0, timeout=s.llm_timeout_s)  # our retry policy only, no double retry
 
 
 def routed(requested: str | None, schema: type | None = None) -> Runnable:

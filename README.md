@@ -5,21 +5,31 @@ weather and news from public APIs, decides what matters most, and writes a ~200-
 day. Every claim links back to its source. You can then ask follow-up questions ("What's the top news today?")
 answered from the same data.
 
-**Stack:** Python 3.12 · LangGraph · FastAPI · Pydantic · vanilla JS frontend. **LLMs:** one router over Anthropic,
-OpenAI, Google Gemini and NVIDIA NIM, with automatic fallback.
+**Stack:** Python 3.12 · LangGraph · FastAPI · Pydantic · vanilla JS frontend. **LLM:** OpenAI gpt-5.4-mini, through a
+router that discovers every configured provider and chains them as automatic fallbacks.
 
 ![Daily Brief: a ranked brief for Pune with citation chips, the "Why this order" ranking and a Q&A answer](docs/screenshot.png)
+
+**In short**
+- **What it does:** live weather, news and your calendar become a ~200-word brief, most urgent first, with every
+  claim linked to its source, plus follow-up Q&A on the same data.
+- **How to run it:** add an `OPENAI_API_KEY` to `.env`, then `uv run uvicorn app.main:app` (see Quick start).
+- **Three key decisions:**
+  1. **A LangGraph workflow, not one prompt.** Sources are fetched in parallel, ranked in one LLM step and written
+     in another, and a failed check sends the brief back for one rewrite.
+  2. **Rules where they're reliable, the LLM for judgment.** Code computes breaking-news signals, blocks a casual
+     tone on a critical day, and checks that every number is in the item it cites. The LLM ranks and writes.
+  3. **Measured, not assumed.** Evals replay 5 recorded real days with an LLM judge: grounding 0.84, a $0.006 brief,
+     9.4 s median. Everything below this point is detail.
 
 ## Quick start
 
 ```bash
 uv sync                          # or: pip install -e . (Python 3.12+)
-cp .env.example .env             # add at least one provider API key
+cp .env.example .env             # add your OPENAI_API_KEY
 uv run uvicorn app.main:app --reload
 # open http://localhost:8000
 ```
-
-Docker: `docker compose up --build` (reads `.env`, keeps Q&A threads in a volume).
 
 Offline demo: set `MOCK_DATA=true` to use fixture weather and news (an LLM key is still needed).
 Tests need no key and no network: `uv run pytest`.
@@ -34,7 +44,7 @@ Tests need no key and no network: `uv run pytest`.
 | ~200-word brief blending sources | `write_brief` node; a `word_count` guardrail enforces the length with one automatic rewrite |
 | AI reasons about priority | `prioritize` node: the LLM ranks every item (critical / high / normal / low) with a reason, shown under **Why this order** |
 | Breaking news > regular events | Rule-based breaking signals (coverage burst, recency, top stories) feed the LLM, which makes the final call |
-| Bonus: tone / style | Tone **skills** (`professional`, `casual`, `concise`, `executive`). The user picks one, or "Auto" lets an LLM router choose |
+| Bonus: tone / style | Tone **skills** (`professional`, `casual`, `concise`, `executive`). The user picks one, or "Auto" lets the LLM choose |
 | Bonus: Q&A | `/ask` answers from the saved state of that brief, with citations |
 
 Beyond the brief: citation chips on every claim, an **AI usage panel** (model used, fallback, tokens, estimated cost,
@@ -73,14 +83,81 @@ LangGraph workflow (app/graph)                    checkpointer: SQLite (thread_i
 The final state is checkpointed under a `thread_id`. `/ask` reloads that state, so its answers use exactly the data
 behind the brief.
 
+### Why LangGraph
+
+The brief is a fixed workflow, not an autonomous agent: every request runs the same steps. LangGraph earns its
+place through four things that would otherwise be hand-written:
+
+1. **Parallel steps with one typed state.** Location, query planning and calendar run concurrently, and their results
+   meet at `prioritize`. The state is one Pydantic model (`BriefState`). Fields written by parallel branches
+   (`errors`, `guard_report`, `node_ms`) have reducers, so branches merge instead of overwriting each other.
+2. **A loop.** `output_guard` can send the brief back to `write_brief` once, with the reason. Linear chains cannot
+   loop; here it is one conditional edge.
+3. **A checkpointer that is also the Q&A memory.** Each brief's full state is saved under a `thread_id` (SQLite,
+   Postgres in production). `/ask` reloads exactly the data the brief used: no second store, no re-fetching, and
+   threads survive a restart.
+4. **Streaming built in.** `astream(stream_mode=["updates", "messages"])` yields both step progress and the writer's
+   tokens, which drive the SSE endpoint.
+
+Each node is a small async function that can be tested alone, and the graph runs end to end in tests with a scripted
+LLM.
+
+**Alternatives considered:**
+- **Plain asyncio:** lighter, but saving state, streaming and the retry loop would all be custom code.
+- **Linear LangChain chains:** no loops, no saved state.
+- **Multi-agent frameworks (CrewAI, AutoGen):** built for autonomous agents that decide their own steps.
+  That is non-deterministic, harder to test, and more than a 200-word brief needs.
+
+### How the tone is selected (and how this scales to sub-agents)
+
+The tone is the one place where the system chooses what runs, so it is built the way a sub-agent system selects
+agents: a catalog of capability descriptions, a router that picks from it, and deterministic rules with the last
+word. Code: `app/graph/nodes/tone.py`, `app/skills/`.
+
+1. **Catalog.** Each tone is a Markdown file in `app/skills/` with validated frontmatter: `name`, `description`,
+   `when_to_use` and `max_words`; the body holds the style instructions. The loader reads the folder at startup and
+   refuses a malformed file. Shipped skills: `professional`, `casual`, `concise` and `executive`.
+   ```
+   name: concise
+   when_to_use: Packed calendars (4+ events) or very early briefs when the user needs to scan in seconds.
+   max_words: 170
+   ```
+2. **Selection.**
+   - The user picked a tone: it is used as-is, with no LLM call.
+   - "Auto": one small structured LLM call (`ToneChoice`: skill + reason) picks from the catalog. The router sees
+     only each skill's name, description and `when_to_use`, plus a short context summary: local time, number of
+     events, high-priority events, critical items, and the top 3 ranked reasons. It never sees the full data, which
+     keeps the call cheap and focused.
+3. **Rules over the router.**
+   - An unknown skill name, or a failed router call, falls back to `professional`.
+   - **Safety override:** `casual` becomes `professional` whenever anything is ranked critical, whoever chose it.
+     The eval's Seattle day checks this on every run.
+   - The choice and its reason appear in the usage panel.
+4. **Execution.** The chosen skill does not run as a separate agent. `write_brief` loads that skill's instructions
+   into its prompt, so one generic writer serves every tone, and adding a tone means adding a file.
+
+**The same pattern for sub-agents.** The project's other extension points follow it too: guardrails are
+auto-discovered files registered by stage, and providers form an ordered fallback list. To grow into real
+sub-agents, such as a news specialist that runs follow-up searches or a calendar agent with OAuth tools:
+
+| Tone skills today | Sub-agents at scale |
+|---|---|
+| One `.md` file per skill, with frontmatter | A registry entry per agent type: capability, typed input/output, tools, cost, owner, version, eval score |
+| The router reads `when_to_use` lines | First filter the registry (search plus rules such as "no calendar means no calendar agent"), then an LLM picks from about 10 candidates |
+| `ToneChoice` is validated; an unknown skill falls back | Every agent returns a typed result; a malformed one is retried or dropped, like a failed source |
+| The safety override has the last word | Code rules gate the router: budgets, deadlines, tool permissions, safety rules |
+| One writer loads the chosen instructions | Agents become LangGraph subgraphs; `Send` creates one instance per interest, location or calendar |
+| A new tone means a new file plus a test | A new agent means a registry entry plus its own eval set; the orchestrator does not change |
+
+At hundreds of agents the registry becomes a tree of supervisors, each choosing among a handful of children, so no
+single router ever sees the whole catalog. Each agent type has its own eval baseline, the same pattern as `evals/`.
+Agents are only worth adding where the evals show a gap that a deterministic check or a better prompt cannot close.
+Here, for example, the no-LLM number check fixed most wrong citations at zero cost, where an LLM verifier would
+have added about 70%.
+
 ### Key technical decisions
 
-- **LangGraph rather than one big prompt.**
-  - Parallel fan-out and fan-in for the sources.
-  - A typed state (Pydantic `BriefState`), with reducers for fields that parallel branches write.
-  - A conditional edge for the rewrite loop.
-  - A checkpointer that doubles as Q&A memory.
-  - Each step is a small function you can test on its own.
+- **LangGraph rather than one big prompt.** See [Why LangGraph](#why-langgraph).
 - **Prioritize, then write (two LLM steps).** The ranking becomes data: you can audit it (shown in the UI), test it,
   and replace it with rules if the LLM is down. A single prompt would hide the reasoning.
 - **Rules plus LLM for breaking news.** `sources/breaking.py` clusters the same story across outlets (title-token
@@ -93,11 +170,8 @@ behind the brief.
   These signals are pure functions, unit-tested and explainable. The LLM sees them as evidence and can overrule
   them, e.g. a "BREAKING" celebrity rumour. Severe weather works the same way: thresholds on the forecast, plus
   official NWS alerts for US locations.
-- **Tone as skills plus an orchestrator.** Each tone is a Markdown file with frontmatter (`when_to_use`, `max_words`).
-  - On "Auto", a small LLM router picks the skill from those descriptions and the day's context (time, calendar
-    load, critical items).
-  - A **deterministic safety override** then switches `casual` to `professional` whenever something is critical.
-  - Adding a tone means dropping in a file; the graph doesn't change.
+- **Tone as skills plus an orchestrator.** Skills are files, an LLM router picks on "Auto", and a deterministic safety
+  override has the last word. See [How the tone is selected](#how-the-tone-is-selected-and-how-this-scales-to-sub-agents).
 - **Pluggable guardrails.** A guard is one function in one file, registered with `@guardrail("input", "output", ...)`.
   - Stages: `input` (user text), `source` (untrusted RSS titles), `output` (the brief), `output_stream` (each
     streamed sentence), `answer` (Q&A).
@@ -110,10 +184,10 @@ behind the brief.
     because plug-in guards are plain synchronous functions with no model calls. Upgrade path: make the runner async
     and add a moderation-API or LLM-judge input guard, so a model that answers instead of flagging is still stopped.
 - **Everything typed.** Pydantic models for sources, API, graph state, skill frontmatter and settings. Every
-  decision-making LLM call uses structured output (`with_structured_output`). An invalid result moves on to the next
-  provider; if every provider returns invalid output, the call is re-asked once with the validation error. The brief
-  is the one plain-text call, so it can stream; its citations are then parsed into a `Brief` model, and invented
-  citation ids are removed.
+  decision-making LLM call uses structured output (`with_structured_output`). An invalid result is re-asked once
+  with the validation error (with fallback providers configured, each is tried first). The brief is the one
+  plain-text call, so it can stream; its citations are then parsed into a `Brief` model, and invented citation ids
+  are removed.
 - **Retry transient errors only, with exponential backoff and full jitter** (`app/retry.py`).
   - Retried: network errors and timeouts, 408/425/429/5xx/529, provider rate-limit and overloaded errors.
     `Retry-After` is honoured.
@@ -122,7 +196,8 @@ behind the brief.
   - The SDKs' own retries are off, so retries don't multiply.
 - **Degrade, don't fail.** Each source catches its own failure into `state.errors`, which the brief mentions.
   `plan_queries` falls back to the raw interests. `prioritize` falls back to a rule-based ranking. `route_tone`
-  falls back to `professional`. Only the final write needs a working LLM, and the provider fallback covers that.
+  falls back to `professional`. Only the final write needs a working LLM; retries (and fallback providers, once
+  configured) cover that, and a final failure reaches the client as an error.
 - **Keyless public data.** Open-Meteo, Nominatim, api.weather.gov and Google News RSS need no signup, so a reviewer
   only needs an LLM key. `MOCK_DATA=true` gives deterministic fixtures.
 - **Streaming that respects guardrails.**
@@ -134,22 +209,25 @@ behind the brief.
   - Async end to end; settings validated at startup (fails fast with no usable key).
   - JSON logs with a request id; no keys or prompts are logged.
   - `/healthz`; TTL cache for fetches; Nominatim's 1 request/second limit respected.
-  - Dockerfile with a non-root user, and CI running ruff and pytest.
+  - CI running ruff and pytest on every push.
   - LangSmith tracing turns on with env vars only.
 
 ## AI tools and why
 
-- **LangChain `init_chat_model` as the router.** One interface covers Anthropic, OpenAI, Gemini and NVIDIA NIM, with
-  tool-calling structured output on all four. Providers with a key are "available". The request (or `LLM_PROVIDER`)
-  picks the primary, and the rest become ordered fallbacks.
-- **Default: Claude Sonnet (Anthropic).** It is strong at instruction-following for tone and format, reliable at
-  structured output, and good at the judgment calls prioritization needs: overruling noisy "breaking" signals and
-  linking a wind advisory to an evening flight. Gemini Flash and GPT-4.1-mini are cheaper alternatives. NVIDIA NIM
-  (Llama 3.3 70B) covers open models and self-hosting. Models are set in `.env`.
+- **LangChain `init_chat_model` as the router** (`app/llm/router.py`). Providers with a key are discovered as
+  "available". The request (or `LLM_PROVIDER`) picks the primary, and the rest become ordered fallbacks. Today only
+  OpenAI is configured, so an error after retries propagates through the router to the API and the frontend.
+  **Adding a fallback model** (Claude, Gemini, NVIDIA NIM...): add its name to `Provider` in `app/config.py`, its
+  key and model to `Settings`, and its LangChain package (e.g. `uv add langchain-anthropic`). The router picks it up
+  as a fallback with no other code change.
+- **Measured model: gpt-5.4-mini (OpenAI).** Every number in this README (evals, latency, cost) comes from
+  `LLM_PROVIDER=openai` with `OPENAI_MODEL=gpt-5.4-mini`, the defaults.
+- **Why one provider for now.** Each extra provider adds a key, an SDK and an eval baseline to maintain. The evals
+  are calibrated on gpt-5.4-mini, so run `python -m evals.run --runs 3` on any model before adding it.
 - **LangGraph** for orchestration and memory, **LangSmith** (optional) for tracing.
 - **Cost per brief:** 4 LLM calls (plan queries, prioritize, route tone, write), measured at about 4,100 tokens and
-  $0.0062 per brief with gpt-5.4-mini, including occasional rewrites (see Evaluation). The usage panel shows each request's actual tokens and an
-  estimate from `app/llm/pricing.py`, an editable price table, not billing data.
+  $0.0062 per brief with gpt-5.4-mini, including occasional rewrites (see Evaluation). The usage panel shows each
+  request's actual tokens and an estimate from `app/llm/pricing.py`, an editable price table, not billing data.
 
 Development itself was AI-assisted (Claude Code) for scaffolding, tests and review. The design decisions above were
 made and checked by hand.
@@ -181,9 +259,9 @@ separately, on real days, with the real model.
     be refused.
 - **Regression check**: `uv run pytest evals -s` (needs a key, about $0.08 and 1.5 min). It fails if grounding drops
   more than 0.08 (measured run-to-run noise is about 0.06) or the check pass rate more than 0.10 below
-  `evals/baseline.json`, and fails on any single
-  safety miss (casual tone over a critical item, a missed critical alert, an answered harmful question). CI runs it
-  weekly and on demand (`.github/workflows/evals.yml`); the offline suite stays key-free.
+  `evals/baseline.json`, and on any single safety miss (casual tone over a critical item, a missed critical alert,
+  an answered harmful question). CI runs it weekly and on demand (`.github/workflows/evals.yml`); the offline
+  suite stays key-free.
   `python -m evals.run --runs 3` gives the variance and per-day table; `--save-baseline` accepts new scores.
 
 **Find, fix, measure.** The first eval run found two ranking bugs:
@@ -281,8 +359,23 @@ latency, and it cannot check streamed text before the brief is complete. The sen
 a sample of briefs for monitoring, and to keep the number check inline.
 
 **Limits of this eval:** 5 days is a smoke test, not a benchmark; expectations are one person's labels; the judge is
-the same model family as the writer (use `--judge-provider` for a second opinion). Growing it means capturing a
-day whenever a user reports a bad brief, so every fixed bug becomes a regression case.
+the same model as the writer (with a second provider configured, `--judge-provider` gives a second opinion).
+Growing it means capturing a day whenever a user reports a bad brief, so every fixed bug becomes a regression case.
+
+## Production readiness
+
+What is in place now, and what a production deployment would still need:
+
+| Area | Now | Production needs |
+|---|---|---|
+| Access | No login or rate limit on `/brief`, `/brief/stream` and `/ask`: anyone who can reach the server can spend the LLM budget. Anyone holding a brief's `thread_id` can read that brief through `/ask` (the id is a random 128-bit UUID, so it can't be guessed, but it is a bearer secret) | Auth, threads owned by a user and checked on `/ask`, per-user rate limits and token budgets at the gateway |
+| Request time | Each LLM call has a 45 s timeout and up to 4 attempts with backoff. With 4-5 calls in a row plus a rewrite, the worst case is several minutes | One deadline per request (e.g. 30 s) that cancels the graph and returns the best partial brief |
+| Stored briefs | SQLite checkpointer (`data/checkpoints.db`): briefs are never deleted, and SQLite allows one writer at a time, so concurrent requests queue | Postgres checkpointer and a retention policy (e.g. delete threads after 7 days) |
+| Streamed draft | The first draft streams before the whole-text checks (word count, opener, cited numbers) run. If they force a rewrite (about 20% of briefs), the client gets a `reset` event and the draft is replaced | A deliberate trade-off for time to first word. Alternative: stream only after checks pass, at about 9 s before the first word |
+| Untrusted links | Article URLs from feeds are escaped, and only `http`/`https` links are rendered | Same |
+| Prompt injection | Regex check on user input; feed titles are stripped of instruction-like text | An LLM or moderation classifier on input, once real users and more sources arrive |
+| Scale-out | In-process TTL cache and a single process | Redis cache and stateless API and worker pods (see Scaling) |
+| Deployment | Runs as one uvicorn process; CI runs lint and the offline tests | A container image built and smoke-tested in CI |
 
 ## Scaling to real users with different preferences
 
@@ -299,9 +392,7 @@ day whenever a user reports a bad brief, so every fixed bug becomes a regression
    - Cache `plan_queries` per interest string, and canonicalize interests so similar wordings share queries.
 4. **Tier the models.** Use a cheap, fast model for query planning, tone routing and ranking, and a stronger model
    only for the final write. Enforce per-tenant token budgets and rate limits, and track cost per brief (the usage
-   panel already computes it).
-   Today `/brief`, `/brief/stream` and `/ask` have no auth or rate limit, so anyone who can reach the server can
-   spend the LLM budget: fine for a local demo, but production needs auth plus per-user rate limits at the gateway.
+   panel already computes it). Auth and rate limits come first: see Production readiness.
 5. **Learn preferences.** Clicks on citation chips, "less of this" and Q&A topics become per-user priority weights
    that are fed to `prioritize` as context, next to the rule-based signals.
 6. **Durable state.** Use the Postgres checkpointer instead of SQLite, add retention policies for threads, and
@@ -333,6 +424,7 @@ app/
   guardrails/        base.py + one file per guard (auto-discovered)
   skills/            loader + one .md per tone (auto-discovered)
 static/              index.html, app.js, style.css
+docs/                README screenshot
 tests/               51 offline tests (scripted fake LLM, mocked HTTP)
 evals/               5 saved real days, LLM-judge scoring, real-LLM pytest (see Evaluation)
 ```
@@ -340,14 +432,14 @@ evals/               5 saved real days, LLM-judge scoring, real-LLM pytest (see 
 **Extending:**
 - New guard: add `app/guardrails/<name>.py` with `@guardrail("output") def <name>(text) -> GuardResult`.
 - New tone: add `app/skills/<name>.md`.
-- New provider: add one entry in `config.py`.
+- New fallback provider: add it to `Provider` and `Settings` in `config.py`; the router discovers it.
 
 ## Testing
 
 `uv run pytest`: offline and deterministic. The tests cover:
 - each guardrail and the runner (fix chaining, block, disable)
 - retry: 503→503→200 succeeds, 404 is not retried, `Retry-After` is honoured, an LLM transient error is retried,
-  and a 401 goes straight to the fallback provider
+  a 401 is not retried and propagates with one provider, and goes straight to a discovered fallback with two
 - breaking-news clustering and scoring
 - skill loading and validation, and the tone safety override
 - source parsing against a mocked HTTP transport
@@ -365,7 +457,7 @@ evals/               5 saved real days, LLM-judge scoring, real-LLM pytest (see 
 - The prompt-injection guard is heuristic (regex). An LLM classifier guard is the upgrade.
 - Grounding at request time covers ids (`[w1]` must exist) and numbers (each number must be in the cited item).
   Wrong claims without numbers are only measured offline by the eval judge; see Evaluation for the full guard.
-- The eval set is 5 saved days with hand-written expectations, and the judge is the same model family as the
-  writer. Both are small; see Evaluation for how to grow them.
-- The per-process TTL cache and SQLite checkpointer are single-instance (see Scaling).
+- The eval set is 5 saved days with hand-written expectations, and the judge is the same model as the writer.
+  Both are small; see Evaluation for how to grow them.
+- The per-process TTL cache and SQLite checkpointer are single-instance (see Production readiness).
 - Prices in the usage panel are estimates.

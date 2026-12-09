@@ -67,8 +67,7 @@ async def test_malformed_structured_output_is_reasked(script):
         ToneChoice.model_validate({})
     except ValidationError as err:
         invalid = err
-    script.failures["anthropic"] = [invalid]
     script.failures["openai"] = [invalid]
     result = await call_structured(ToneChoice, [], None)
     assert result.skill == "casual"
-    assert [p for p, _ in script.calls] == ["anthropic", "openai", "anthropic"]  # both invalid -> re-ask
+    assert [p for p, _ in script.calls] == ["openai", "openai"]  # invalid -> re-asked once with the error

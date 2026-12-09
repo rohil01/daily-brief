@@ -12,9 +12,9 @@ PAYLOAD = {
 
 
 def test_healthz_and_providers(client):
-    assert client.get("/healthz").json()["providers"] == ["anthropic", "openai"]
+    assert client.get("/healthz").json()["providers"] == ["openai"]
     body = client.get("/providers").json()
-    assert body["default"] == "anthropic"
+    assert body["default"] == "openai"
     assert {s["name"] for s in body["skills"]} >= {"professional", "casual"}
     assert body["sample_events"]
 

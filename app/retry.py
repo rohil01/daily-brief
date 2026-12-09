@@ -52,7 +52,7 @@ def is_transient(exc: BaseException) -> bool:
         return status in TRANSIENT_STATUS
     if _TRANSIENT_NAME.search(type(exc).__name__):
         return True
-    # Some SDKs (e.g. NVIDIA endpoints) raise plain exceptions with the status only in the message.
+    # Some SDKs raise plain exceptions with the status only in the message; keep for any provider added later.
     return bool(_STATUS_IN_MSG.search(str(exc)[:200]))
 
 
