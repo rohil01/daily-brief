@@ -92,3 +92,18 @@ def test_stream_never_shows_invented_citations(client, script):
     with client.stream("POST", "/brief/stream", json=PAYLOAD) as r:
         streamed = "".join(json.loads(line[6:]).get("text", "") for line in r.iter_lines() if line.startswith("data: "))
     assert "[w1]" in streamed and "n99" not in streamed
+
+
+def test_unhandled_error_reports_its_request_id(script):
+    """A 500 must carry the request id, so "see server logs with this request_id" leads somewhere."""
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    script.responses["text"] = RuntimeError("model down")  # write_brief has no fallback: unhandled
+    with TestClient(create_app(), raise_server_exceptions=False) as c:
+        r = c.post("/brief", json=PAYLOAD, headers={"x-request-id": "req-123"})
+    assert r.status_code == 500
+    assert r.json() == {"error": "internal_error", "request_id": "req-123",
+                        "detail": "something went wrong; see server logs with this request_id"}
+    assert r.headers["x-request-id"] == "req-123"

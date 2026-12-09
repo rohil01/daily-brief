@@ -45,9 +45,8 @@ class RequestIdMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
         token = request_id_var.set(rid)
-        try:
-            response = await call_next(request)
-        finally:
-            request_id_var.reset(token)
+        # Not reset on an exception: the 500 handler runs after this middleware and must still see the id.
+        response = await call_next(request)
+        request_id_var.reset(token)
         response.headers["x-request-id"] = rid
         return response

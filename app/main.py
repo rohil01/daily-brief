@@ -46,8 +46,9 @@ async def lifespan(app: FastAPI):
 
 
 def _error(status: int, error: str, detail) -> JSONResponse:
-    return JSONResponse(status_code=status,
-                        content={"error": error, "detail": detail, "request_id": request_id_var.get()})
+    rid = request_id_var.get()
+    return JSONResponse(status_code=status, content={"error": error, "detail": detail, "request_id": rid},
+                        headers={"x-request-id": rid})
 
 
 def create_app() -> FastAPI:

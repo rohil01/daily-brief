@@ -47,6 +47,8 @@ Tests need no key and no network: `uv run pytest`.
 | Bonus: tone / style | Tone **skills** (`professional`, `casual`, `concise`, `executive`). The user picks one, or "Auto" lets the LLM choose |
 | Bonus: Q&A | `/ask` answers from the saved state of that brief, with citations |
 
+![Q&A: "how's the day today?" answered from the brief's data, each claim with a citation chip](docs/qa.png)
+
 Beyond the brief: citation chips on every claim, an **AI usage panel** (model used, fallback, tokens, estimated cost,
 per-step latency, retries, guardrail report), a streamed brief, pluggable guardrails, and retries with backoff.
 
@@ -424,7 +426,7 @@ app/
   guardrails/        base.py + one file per guard (auto-discovered)
   skills/            loader + one .md per tone (auto-discovered)
 static/              index.html, app.js, style.css
-docs/                README screenshot
+docs/                README screenshots
 tests/               51 offline tests (scripted fake LLM, mocked HTTP)
 evals/               5 saved real days, LLM-judge scoring, real-LLM pytest (see Evaluation)
 ```
